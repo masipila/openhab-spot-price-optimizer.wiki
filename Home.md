@@ -1,5 +1,3 @@
-Initial home page
-
 # Introduction
 * [Introduction to openHAB Spot Price Optimizer](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Introduction-to-openHAB-Spot-Price-Optimizer)
 
