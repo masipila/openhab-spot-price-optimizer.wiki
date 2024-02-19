@@ -13,4 +13,4 @@ If your device in not connected online or there is no binding available to contr
 It is worth noting that openHAB Spot Price Optimizer does not require the usage of a relay board. You could also use for example [Shelly Pro smart relays](https://www.shelly.com) using the [Shelly Binding](https://www.openhab.org/addons/bindings/shelly/).
 
 # System requirements and installation instructions
-* openHAB Spot Price Optimizer system requirements and pre-requisites
+* [openHAB Spot Price Optimizer system requirements and pre-requisites](https://github.com/masipila/openhab-spot-price-optimizer/wiki/System-requirements-and-pre%E2%80%90requisites)
