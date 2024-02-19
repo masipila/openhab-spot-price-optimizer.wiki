@@ -17,8 +17,15 @@ It is worth noting that openHAB Spot Price Optimizer does not require the usage 
 * [Installation instructions](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Installation-instructions)
 
 # Usage examples
-- [Fetch spot prices from Entso-E API and save them to InfluxDB](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Fetch-spot-prices-from-Entso%E2%80%90E-API)
+The openHAB Spot Price Optimizer has currently two different optimization classes: `GenericOptimizer` and `PeakPeriodOptimizer`. 
+
+Additionally, there are classes for fetching the spot prices from Entso-E API, for fetching weather forecast from FMI API and for calculating how much heating is needed based on the weather forecast.
+
+## Fetching spot prices, weather forecast and calculating how much heating is needed
+* [Fetch spot prices from Entso-E API and save them to InfluxDB](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Fetch-spot-prices-from-Entso%E2%80%90E-API)
+* [Fetch weather forecast from FMI API and save it to InfluxDB](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Fetching-weather-forecast-from-Finnish-Meteorology-Insititute-(FMI)-API)
+* [Calculate how much heating is needed based on weather forecast](https://github.com/masipila/openhab-spot-price-optimizer/blob/main/doc/Calculate-heating-need.md)
+
+## GenericOptimizer and PeakPeriodOptimizer usage examples
 - [GenericOptimizer usage example: Calculate control points for a boiler to heat domestic hot water](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
 - [PeakPeriodOptimizer usage example: Calculate control points for a heating a house](https://github.com/masipila/openhab-spot-price-optimizer/blob/main/doc/Heating-contol-points-example.md)
-- [Fetch weather forecast from FMI API and save it to InfluxDB](https://github.com/masipila/openhab-spot-price-optimizer/blob/main/doc/FMI-example.md)
-- [Calculate the amount of heating need based on weather forecast](https://github.com/masipila/openhab-spot-price-optimizer/blob/main/doc/Calculate-heating-need.md)
