@@ -17,7 +17,7 @@ It is worth noting that openHAB Spot Price Optimizer does not require the usage 
 * [Installation instructions](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Installation-instructions)
 
 # Usage examples
-- [Fetch spot prices from Entso-E API and save them to InfluxDB](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Fetch-spot-prices-from-Entso-E-API)
+- [Fetch spot prices from Entso-E API and save them to InfluxDB](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Fetch-spot-prices-from-Entso%E2%80%90E-API)
 - [GenericOptimizer usage example: Calculate control points for a boiler to heat domestic hot water](https://github.com/masipila/openhab-spot-price-optimizer/blob/main/doc/Boiler-control-points-example.md)
 - [PeakPeriodOptimizer usage example: Calculate control points for a heating a house](https://github.com/masipila/openhab-spot-price-optimizer/blob/main/doc/Heating-contol-points-example.md)
 - [Fetch weather forecast from FMI API and save it to InfluxDB](https://github.com/masipila/openhab-spot-price-optimizer/blob/main/doc/FMI-example.md)
