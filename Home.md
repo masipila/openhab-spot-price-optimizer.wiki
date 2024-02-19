@@ -1,6 +1,14 @@
-# Introduction
+# Introduction and general introduction to openHAB
 * [Introduction to openHAB Spot Price Optimizer](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Introduction-to-openHAB-Spot-Price-Optimizer)
+* [If you are new to openHAB, the easiest way to install it is using openHABian image](https://www.openhab.org/docs/installation/openhabian.html)
+* [If you are new to openHAB, it is recommended to learn the key concepts of Things, Items and Channels first](https://www.openhab.org/docs/concepts/#things-channels-bindings-items-and-links).
 
-# Hardware examples: How to control devices with openHAB using relays
+# Hardware examples: How to control devices with openHAB
+openHAB Spot Price Optimizer can be used with all kinds of devices, as long as you can control them using openHAB.
+- [openHAB has Bindings available for hundreds of devices](https://www.openhab.org/addons/#binding).
+- [For example, Mitsubishi heat pumps can be controlled using Mitsubishi MELCloud binding](https://www.openhab.org/addons/bindings/melcloud/)
+
+If your device in not connected online or there is no binding available to control it, it is usually possible to control them using a relay. Below are two step-by-step tutorials where openHAB runs on a Raspberry Pi which is connected to a relay board. It is worth noting that openHAB Spot Price Optimizer does not require the usage of a relay board. You could also use for example [Shelly Pro smart relays](https://www.shelly.com) using the [Shelly Binding](https://www.openhab.org/addons/bindings/shelly/).
+
 * [Controlling a water boiler using a contactor and relay via openHAB GPIO Binding](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-water-boiler-using-a-contactor-and-relay-via-openHAB-GPIO-Binding)
 * [Controlling a Nibe F1226 ground source heat pump using a relay via openHAB GPIO Binding](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-Nibe-F1226-ground-source-heat-pump-using-a-relay-via-openHAB-GPIO-Binding)
