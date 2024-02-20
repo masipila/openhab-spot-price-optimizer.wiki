@@ -28,4 +28,4 @@ Additionally, there are classes for fetching the spot prices from Entso-E API, f
 
 ## GenericOptimizer and PeakPeriodOptimizer usage examples
 - [GenericOptimizer usage example: Calculate control points for a boiler to heat domestic hot water](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
-- [PeakPeriodOptimizer usage example: Calculate control points for a heating a house](https://github.com/masipila/openhab-spot-price-optimizer/blob/main/doc/Heating-contol-points-example.md)
+- [PeakPeriodOptimizer usage example: Calculate control points for a heating a house](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-PeakPeriodOptimizer-%E2%80%90-Optimizing-heating-of-the-house)
