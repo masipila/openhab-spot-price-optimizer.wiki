@@ -24,7 +24,7 @@ Additionally, there are classes for fetching the spot prices from Entso-E API, f
 ## Fetching spot prices, weather forecast and calculating how much heating is needed
 * [Fetch spot prices from Entso-E API and save them to InfluxDB](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Fetch-spot-prices-from-Entso%E2%80%90E-API)
 * [Fetch weather forecast from FMI API and save it to InfluxDB](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Fetching-weather-forecast-from-Finnish-Meteorology-Insititute-(FMI)-API)
-* [Calculate how much heating is needed based on weather forecast](https://github.com/masipila/openhab-spot-price-optimizer/blob/main/doc/Calculate-heating-need.md)
+* [Calculate how much heating is needed based on weather forecast](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Calculating-the-heating-need-based-on-a-weather-forecast)
 
 ## GenericOptimizer and PeakPeriodOptimizer usage examples
 - [GenericOptimizer usage example: Calculate control points for a boiler to heat domestic hot water](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
