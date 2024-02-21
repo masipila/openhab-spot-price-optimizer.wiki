@@ -1,5 +1,6 @@
-**Introduction**
-* [Introduction to openHAB Spot Price Optimizer](https://github.com/masipila/openhab-spot-price-optimizer/wiki#introduction-and-general-introduction-to-openhab)
+[Home](https://github.com/masipila/openhab-spot-price-optimizer/wiki)
+
+**System requirements and installation**
 * [openHAB Spot Price Optimizer system requirements and pre-requisites](https://github.com/masipila/openhab-spot-price-optimizer/wiki/System-requirements-and-pre%E2%80%90requisites)
 * [Installation instructions](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Installation-instructions)
 
