@@ -6,7 +6,7 @@ Every building is different, so the _heating curve_ needs to be determined based
 
 # Pre-requisites
 * You have created an Item called `HeatingHours`
-  * [You can check instructions from another example]
+  * [You can check instructions from another example](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-PeakPeriodOptimizer-%E2%80%90-Optimizing-heating-of-the-house)
 * [Fetching of weather forecast is working and the result is stored as a time series](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Fetching-weather-forecast-from-Finnish-Meteorology-Insititute-(FMI)-API)
   * Note: the weather forecast can be fetched from whatever service provider, it does not have to be FMI.
  
