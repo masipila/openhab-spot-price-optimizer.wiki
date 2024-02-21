@@ -1,6 +1,8 @@
 # Introduction and general introduction to openHAB
 * [Introduction to openHAB Spot Price Optimizer](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Introduction-to-openHAB-Spot-Price-Optimizer)
 
+***
+
 # Hardware examples: How to control devices with openHAB
 openHAB Spot Price Optimizer can be used with all kinds of devices, as long as you can control them using openHAB.
 * [openHAB has Bindings available for hundreds of devices](https://www.openhab.org/addons/#binding).
@@ -11,6 +13,8 @@ If your device in not connected online or there is no binding available to contr
 * [Step-by-step example: Controlling a Nibe F1226 ground source heat pump using a relay via openHAB GPIO Binding](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-Nibe-F1226-ground-source-heat-pump-using-a-relay-via-openHAB-GPIO-Binding)
 
 It is worth noting that openHAB Spot Price Optimizer does not require the usage of a relay board. You could also use for example [Shelly Pro smart relays](https://www.shelly.com) using the [Shelly Binding](https://www.openhab.org/addons/bindings/shelly/).
+
+***
 
 # System requirements and installation instructions
 * [openHAB Spot Price Optimizer system requirements and pre-requisites](https://github.com/masipila/openhab-spot-price-optimizer/wiki/System-requirements-and-pre%E2%80%90requisites)
@@ -27,5 +31,8 @@ Additionally, there are classes for fetching the spot prices from Entso-E API, f
 * [Calculate how much heating is needed based on weather forecast](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Calculating-the-heating-need-based-on-a-weather-forecast)
 
 ## GenericOptimizer and PeakPeriodOptimizer usage examples
-- [GenericOptimizer usage example: Calculate control points for a boiler to heat domestic hot water](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
-- [PeakPeriodOptimizer usage example: Calculate control points for a heating a house](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-PeakPeriodOptimizer-%E2%80%90-Optimizing-heating-of-the-house)
+* [GenericOptimizer usage example: Calculate control points for a boiler to heat domestic hot water](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
+* [PeakPeriodOptimizer usage example: Calculate control points for a heating a house](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-PeakPeriodOptimizer-%E2%80%90-Optimizing-heating-of-the-house)
+
+## Failsafe considerations
+* [Failsafe considerations](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Failsafe-considerations)
