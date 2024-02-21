@@ -25,7 +25,7 @@ The minimum number of hours between the block periods is configurable with an It
 * We don't want to hard code this number to our script, so let's create an Item `HeatingHours` which can easily be updated with an user interface widget or automatically with a separate Rule.
 * [See a separate documentation page which shows how this Item can be updated based on the forecasted temperature.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Calculating-the-heating-need-based-on-a-weather-forecast) 
 * The type of this Item must be Number.
-* TODO: [See an example of a Control parameters page which shows how this value can be easily changed]
+* [See an example of a Control parameters page which shows how this value can be easily changed manually](https://github.com/masipila/openhab-spot-price-optimizer/wiki/UI-example:-Control-parameters-page)
   
 ![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/84e5801f-b7df-492b-855e-37d18ef2e41b)
 
@@ -46,7 +46,7 @@ The minimum number of hours between the block periods is configurable with an It
 ## Create an item 'HeatPumpCompressorControl'
 * The green bars in the example above are the _control points_ for when the heating should be on. These control points are calculated by the script below and stored to the Influx database as `HeatPumpCompressorControl`. So let's create an Item with this name so that we can display this in the Chart.
 * The type of this Item must be Number.
-* TODO: [See an example of control point visualization chart that renders control points with spot prices]
+* [See an example of control point visualization chart that renders control points with spot prices](https://github.com/masipila/openhab-spot-price-optimizer/wiki/UI-example:-Chart-with-spot-prices,-temperature-and-control-points)
 
 ![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/e178a888-bd5c-42f2-845c-db5503ec87ee)
 
