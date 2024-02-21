@@ -1,0 +1,2 @@
+## Remote access
+If you run openHAB at your home network, it's quite nice to to be able to access it remotely with mobile phone. Exposing your openHAB directly to public internet is a Bad Idea (TM) as it will be under continuous attacks in a matter of minutes. To securely use your openHAB remotely, I can warmly recommend using [Tailscale VPN](https://tailscale.com/), which is free for personal use and super simple to install. If you are using openHABian operating system image, you can use it to install Tailscale.
