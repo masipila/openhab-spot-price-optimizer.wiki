@@ -20,7 +20,7 @@ Nibe F1226 ground source heat pump has two external AUX inputs which are shown i
 Warning: Do not have the physical cabling connected between the relays and your devices when you are experimenting and building the openHAB solution. The relays make a loud click when their state changes and there is also a green led indicating when the relay pulls so you can easily notice if your on/off state changes work.
 
 First install openHab [GPIO binding](https://www.openhab.org/addons/bindings/gpio/) from Settings - Bindings. 
-- You will also need to install pigpio-remote as instruceted on the GPIO binding instructions.
+- You will also need to install `pigpio-remote` as instruceted on the GPIO binding instructions.
 
 Create a new _Thing_ using the GPIO Binding
 
