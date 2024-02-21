@@ -41,6 +41,6 @@ Additionally, there are classes for fetching the spot prices from Entso-E API, f
 ***
 
 # User interface examples
-* [UI example: Chart with spot prices, temperature and control points]
+* [UI example: Chart with spot prices, temperature and control points](https://github.com/masipila/openhab-spot-price-optimizer/wiki/UI-example:-Chart-with-spot-prices,-temperature-and-control-points)
 * [UI example: Control parameters page]
 * [UI example: Add current states to the Overview page]
