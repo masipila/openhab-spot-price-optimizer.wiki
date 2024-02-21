@@ -19,14 +19,14 @@ As the name suggests, the `GenericOptimizer` algorithms are generic and can be u
 * In order to optimize the heating of domestic hot water, our optimizing script needs to know how many hours the boiler needs to be ON to reach its thermostate max temperature.
 * We don't want to hard code this number to our script, so let's create an Item `BoilerHours` which we can easily update with an user interface widget.
 * The type of this Item must be Number
-* [See an example of a Control parameters page which shows how this value can be easily changed]
+* [See an example of a Control parameters page which shows how this value can be easily changed](https://github.com/masipila/openhab-spot-price-optimizer/wiki/UI-example:-Control-parameters-page)
 
 ![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/fc0e1cdc-dc44-4dc5-a0b4-55c07342fd65)
 
 ## Create an item 'BoilerControl'
 * The rule below optimizes when the boiler should heat water and writes `BoilerControl` _control points_ to the Influx database.
 * The type of this Item must be Number
-* [See an example of control point visualization chart]()
+* [See an example of control point visualization chart](https://github.com/masipila/openhab-spot-price-optimizer/wiki/UI-example:-Chart-with-spot-prices,-temperature-and-control-points)
 
 ![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/7cecdf15-0978-456e-bf7d-d274fc271f30)
 
