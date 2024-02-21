@@ -18,10 +18,11 @@
 ### [GenericOptimizer usage example: water boiler](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
 ### [PeakPeriodOptimizer usage example: heating a house](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-PeakPeriodOptimizer-%E2%80%90-Optimizing-heating-of-the-house)
 
-## Failsafe considerations
-### [Failsafe considerations](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Failsafe-considerations)
-
 ## UI examples
 ### [Chart spot prices, temperature and control points](https://github.com/masipila/openhab-spot-price-optimizer/wiki/UI-example:-Chart-with-spot-prices,-temperature-and-control-points)
 ### [Control parameters page](https://github.com/masipila/openhab-spot-price-optimizer/wiki/UI-example:-Control-parameters-page)
 ### [Current states on the Overview page](https://github.com/masipila/openhab-spot-price-optimizer/wiki/UI-example:-Add-current-states-to-the-Overview-page)
+
+## Other
+### [Failsafe considerations](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Failsafe-considerations)
+### [Remote access]()
