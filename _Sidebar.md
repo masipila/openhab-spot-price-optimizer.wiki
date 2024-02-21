@@ -25,4 +25,4 @@
 
 ## Other
 ### [Failsafe considerations](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Failsafe-considerations)
-### [Remote access]()
+### [Remote access](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Remote-access)
