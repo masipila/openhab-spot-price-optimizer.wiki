@@ -1,4 +1,4 @@
-openHAB Spot Price Optimizer helps you to optimize energy consumption to the cheapest times of the day using openHAB home automation system.
+openHAB Spot Price Optimizer helps you to optimize energy consumption to the cheapest times of the day using [openHAB home automation system](https://www.openhab.org/).
 
 **Disclaimer**: This solution is provided as an inspiration for other openHAB community members. I disclaim all warranties and responsibilities if you use this solution. In no event shall I be liable for any direct or indirect damages resulting of use this solution. See the license for further terms. If your setup involves high voltage connections, they must always be designed and done by an authorized electrician.
 
