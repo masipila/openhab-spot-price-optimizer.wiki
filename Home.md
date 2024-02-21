@@ -11,14 +11,15 @@ openHAB Spot Price Optimizer can be used with all kinds of devices, as long as y
 If your device in not connected online or there is no binding available to control it, it is usually possible to control them using a relay.
 * [Step-by-step example: Controlling a water boiler using a contactor and relay via openHAB GPIO Binding](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-water-boiler-using-a-contactor-and-relay-via-openHAB-GPIO-Binding)
 * [Step-by-step example: Controlling a Nibe F1226 ground source heat pump using a relay via openHAB GPIO Binding](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-Nibe-F1226-ground-source-heat-pump-using-a-relay-via-openHAB-GPIO-Binding)
-
-It is worth noting that openHAB Spot Price Optimizer does not require the usage of a relay board. You could also use for example [Shelly Pro smart relays](https://www.shelly.com) using the [Shelly Binding](https://www.openhab.org/addons/bindings/shelly/).
+* It is worth noting that openHAB Spot Price Optimizer does not require the usage of a relay board. You could also use for example [Shelly Pro smart relays](https://www.shelly.com) using the [Shelly Binding](https://www.openhab.org/addons/bindings/shelly/).
 
 ***
 
 # System requirements and installation instructions
 * [openHAB Spot Price Optimizer system requirements and pre-requisites](https://github.com/masipila/openhab-spot-price-optimizer/wiki/System-requirements-and-pre%E2%80%90requisites)
 * [Installation instructions](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Installation-instructions)
+
+***
 
 # Usage examples
 The openHAB Spot Price Optimizer has currently two different optimization classes: `GenericOptimizer` and `PeakPeriodOptimizer`. 
@@ -36,3 +37,10 @@ Additionally, there are classes for fetching the spot prices from Entso-E API, f
 
 ## Failsafe considerations
 * [Failsafe considerations](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Failsafe-considerations)
+
+***
+
+# User interface examples
+* [UI example: Chart with spot prices, temperature and control points]
+* [UI example: Control parameters page]
+* [UI example: Add current states to the Overview page]
