@@ -98,7 +98,7 @@ heatingHours = heatingItem.state;
 midItem = items.getItem("MidHeatingHours");
 midHeatingHours = midItem.state;
 
-// Define how many peaks you want to block. If you need to frequently change this, create an Item for this.
+// Read the number of peaks to be blocked.
 peaksItem = items.getItem("HeatingPeaks");
 peaks = Math.round(peaksItem.state);
 
@@ -182,3 +182,63 @@ If needed heating hours would be larger, for example 14 hours, the algorithm wou
 * All remaining hours allowed
 
 Conclusion: The Peak Period Optimizer works well if the peak periods that will be blocked are relatively short. The longer the OFF peaks are, the less freedom this algorithm will have. When temperatures are still relatively high in the fall and when they rise again towards the spring and the number of heating hours is smaller, you might be better off by using the Generic Optimizer instead of the Peak Period Optimizer.
+
+I personally combine the use of PeakPeriodOptimizer and GenericOptimizer so that if it is cold and at least 10 hours of heating is needed, I use PeakPeriodOptimizer. When it's warmer than this, GenericOptimizer is automatically used instead to simply allow cheapest periods (even if they would happen to be consecutive). The script action looks like this:
+
+```Javascript
+// Load modules. Database connection parameters must be defined in config.js.
+Influx = require('openhab-spot-price-optimizer/influx.js');
+PeakPeriodOptimizer = require('openhab-spot-price-optimizer/peak-period-optimizer.js');
+
+// Create objects.
+influx = new Influx.Influx();
+optimizer = new PeakPeriodOptimizer.PeakPeriodOptimizer('PT15M');
+
+//If the script is called after 14.00, optimize tomorrow. Otherwise optimize today.
+start = time.toZDT('00:00');
+if (time.toZDT().isBetweenTimes('14:00', '23:59')) {
+  start = start.plusDays(1);    
+}
+stop = start.plusDays(1);
+
+// Read spot prices from InfluxDB and pass them for the optimizer.
+prices = influx.getPoints('SpotPrice', start, stop);
+optimizer.setPrices(prices);
+
+// Read the control points of the previous day and pass them for the optimizer.
+previousDayStart = start.minusDays(1);
+previousDayStop = start;
+previousControlPoints = influx.getPoints('HeatPumpCompressorControl', previousDayStart, previousDayStop);
+optimizer.setPreviousControlPoints(previousControlPoints);
+
+// Read desired amount of heating hours from the HeatingHours item.
+heatingItem = items.getItem("HeatingHours");
+heatingHours = heatingItem.state;
+
+// Read the minimum amount of hours between the blocked periods from the MidHeatingHours item.
+midItem = items.getItem("MidHeatingHours");
+midHeatingHours = midItem.state;
+
+// Define how many peaks you want to block.
+peaksItem = items.getItem("HeatingPeaks");
+peaks = Math.round(peaksItem.state);
+
+// If at least 10 heating hours are needed, use PeakPeriodOptimizer
+if (heatingHours >= 10) {
+  optimizer.setOptimizationParameters(heatingHours, midHeatingHours, peaks);
+  optimizer.blockPeaks();
+  optimizer.allowAllRemaining();
+  points = optimizer.getControlPoints();
+  influx.writePoints('nibe_control', points);
+}
+// Otherwise simply allow N cheapest periods. The same 'HeatingPeaks' Item is used to define the number of cheap periods.
+else {
+  for (i=0; i < peaks; i++) {
+    optimizer.allowPeriod(heatingHours/peaks);
+  }
+  optimizer.blockAllRemaining();
+  points = optimizer.getControlPoints();
+  influx.writePoints('HeatPumpCompressorControl', points);
+}
+
+```
