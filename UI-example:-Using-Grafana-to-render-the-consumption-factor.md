@@ -4,6 +4,8 @@ Grafana is an advanced visualization tool which can be installed via openHABian 
 
 I have a Grafana dashboard where I can see the spot price average of the defined date range and see how much below our actual consumption is. The dashboard can be embedded to openHAB page as an iframe. The calculation formula here is the same as is used in [Väre Välkky](https://vare.fi/sahkosopimus/valkky-sahko/), [Helen Fiksusähkö](https://www.helen.fi/sahko/sahkosopimus/fiksusahko) and [Fortum Duo](https://www.fortum.fi/kotiasiakkaille/sahkoa-kotiin/sahkosopimukset/duo) contracts, where you have a base price but you can then affect the final price with scheduling the consumption to the cheap hours.
 
+In the screenshot below, the market average spot price in the selected time range is 27.1 c/kWh. Our actual is 2.9 c/kWh below the market average. When the bars are pointing down, there has been a lot of consumption when the time has been below the average price and when the bars are pointing up, there has been consumption when the price has been above the average price.
+
 ![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/8a19057d-9ba8-4efc-8adf-590941b21057)
 
 Query for the average spot price, change the visualization to "Stat":
