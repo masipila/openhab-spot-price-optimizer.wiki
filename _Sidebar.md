@@ -22,6 +22,7 @@
 ### [Chart spot prices, temperature and control points](https://github.com/masipila/openhab-spot-price-optimizer/wiki/UI-example:-Chart-with-spot-prices,-temperature-and-control-points)
 ### [Control parameters page](https://github.com/masipila/openhab-spot-price-optimizer/wiki/UI-example:-Control-parameters-page)
 ### [Current states on the Overview page](https://github.com/masipila/openhab-spot-price-optimizer/wiki/UI-example:-Add-current-states-to-the-Overview-page)
+### [Using Grafana to render the consumption factor](https://github.com/masipila/openhab-spot-price-optimizer/wiki/UI-example:-Using-Grafana-to-render-the-consumption-factor)
 
 ## Other
 ### [Failsafe considerations](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Failsafe-considerations)
