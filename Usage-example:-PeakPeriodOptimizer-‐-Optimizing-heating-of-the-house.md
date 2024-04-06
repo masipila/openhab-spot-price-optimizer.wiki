@@ -14,6 +14,7 @@ The minimum number of hours between the block periods is configurable with an It
 
 # Pre-requisites
 * The heating system can be controlled with an openHAB Item.
+  * The rest of this tutorial assumes you can control your heat pump with an item called ```HeatPumpCompressor```.
   * [See an example how to control a ground source heat pump via openHAB](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-Nibe-F1226-ground-source-heat-pump-using-a-relay-via-openHAB-GPIO-Binding)
 * Fetching of spot prices is working
   * [See an example of how to fetch spot prices from Entso-E API](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Fetch-spot-prices-from-Entso%E2%80%90E-API)
