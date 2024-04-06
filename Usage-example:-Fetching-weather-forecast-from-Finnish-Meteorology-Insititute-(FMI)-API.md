@@ -21,7 +21,7 @@ Note: If you make changes to the javascript files (inluding config.js), you must
 
 ![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/2925166f-4638-444a-99dc-6b08c6f5bbb5)
 
-## Inline script action for fetching the spot prices
+## Inline script action for fetching the weather forecast
 
 ```Javascript
 // Load modules. Database connection parameters must be defined in config.js.
