@@ -9,6 +9,7 @@ As the name suggests, the `GenericOptimizer` algorithms are generic and can be u
 
 # Pre-requisites
 * The boiler can be controlled with an openHAB Item.
+  * The rest of this tutorial assumes you can control your boiler with an item called ```BoilerPower```.
   * [See example how to control boiler via openHAB](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-water-boiler-using-a-contactor-and-relay-via-openHAB-GPIO-Binding)
 * Fetching of spot prices is working
   * [See example of how to fetch spot prices from Entso-E API](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Fetch-spot-prices-from-Entso%E2%80%90E-API)
