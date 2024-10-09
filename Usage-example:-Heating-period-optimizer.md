@@ -10,6 +10,8 @@ Let's use 12 January 2024 as an example day. In the figure below, the blue area 
 
 ![image](https://github.com/user-attachments/assets/d5d7f4ab-38be-451c-94a0-9963de2365b7)
 
+## Calculation of the heating needs
+
 The algorithm first divides the day into **heating periods** and calculates the **heating needs** for each period based on a **heating curve**, which defines how many hours the heating needs to be ON on different temperatures. Because are buildings are different, the optimization parameters are highly configurable. In this example, we divide the day into 4 x 6h heating periods and use a heating curve defined by two points:
 * When the average temperature of the day is -25, heating needs to be ON for 24 hours per day
 * When the average temperature of the day is 13, heating needs to be ON for 0 hours per day.
