@@ -114,14 +114,14 @@ Note: Running this rule every hour might cause duplicate SpotPrice entries in yo
 
 ## Inline script action to refresh the value of SpotPrice Item every full hour
 ```Javascript
-// Load modules. Database connection parameters must be defined in config.js.
-Influx = require('openhab-spot-price-optimizer/influx.js');
+// Load modules.
+var { Influx } = require('openhab-spot-price-optimizer/influx.js');
 
-// Create objects.
-influx = new Influx.Influx();
+// Create services.
+var influx = new Influx();
 
 // Update the spot price Item with the price of the current hour
-currentPrice = influx.getCurrentControl('SpotPrice');
-item = items.getItem('SpotPrice');
+var currentPrice = influx.getCurrentControl('SpotPrice');
+var item = items.getItem('SpotPrice');
 item.sendCommand(currentPrice);
 ```
