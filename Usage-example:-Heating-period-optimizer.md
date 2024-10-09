@@ -30,13 +30,16 @@ On this example days, the average temperatures and heating needs for the 4 x 6h 
 As we can see, there is a big temperature drop in the evening as the average temperature drops to -11.78 degrees. What is not visible in the picture is that it's getting even colder on 13 January, the average temperature between 00:00 - 06:00 is -16.83 degrees.
 
 To ensure enough heating, the algorithm compares the average temperatures between the heating periods and when it detects a temperature drop of 2 degrees (configurable), the heating need and flexibility for each period is adjusted.
-* If there is a temperature drop between two consecutive heating periods (A to B is dropping by at least 2 degrees and B to C is dropping at least 2 degrees), the flexibility is set to 0 for all three affected heating periods A, B and C. Furthermore, the heating need of period A is updated to the original heating need of B, and heating need of period B is updated to the original value of heating need C.
+* If there is a temperature drop between three consecutive heating periods (A to B is dropping by at least 2 degrees and B to C is dropping at least 2 degrees), the flexibility is set to 0 for all three affected heating periods A, B and C. Furthermore, the heating need of period A is updated to the original heating need of B, and heating need of period B is updated to the original value of heating need C.
+* If there is a temperature drop between just two consecutive heating periods, then the flexibility is set to 0 for both heating periods.
 
 After these adjustments, the heating needs for our example day are as follows:
 * Period 1, 00:00 - 06:00: avg temperature -9.75, heating need 3.59, flexibility: 0.5
 * Period 2, 06:00 - 12:00: avg temperature -5.92, heating need 2.99, flexibility: 0.5
 * Period 3, 12:00 - 18:00: avg temperature -5.33, heating need 3.91, flexibility: 0 (3.91 hours is the original need of the next period)
 * Period 4, 18:00 - 00:00: avg temperature -11.78, heating need 4.71, flexibility: 0 (4.71 hours is the original need of the next period after midnight)
+
+In order to be able to the temperature drop analysis for the first and last heating periods of the day, the algorithm checks also the last heating period of yesterday and the next 2 heating periods of tomorrow. The latter point assumes that the weather forecast contains enough data to the future.
 
 ## Step 3: Allocation of the non-flexible heating need
 The algorithm then allocates the non-flexible heating needs for each heating period in 15 minute increments, by finding the cheapest 15 minute slots. The heating need is rounded up to the closest 15 minute.
@@ -121,5 +124,45 @@ var points = heatingPeriodOptimizer.getControlPoints();
 influx.writePoints(parameters.controlItem, points);
 ```
 
-# Support requests
-As this documentation page illustrates, the optimization algorithm is an advanced
+# Analyzing the results
+As this documentation page illustrates, the optimization algorithm is quite advanced and has multiple steps. Therefore it is not always obvious at first glance why the heating is ON or OFF for some individual time slot. Below is an example output of the logs for the same day which is discussed in this documentation.
+heating-period-optimizer.js: Starting heating period optimizer...
+-----------------------------------------------------------------
+generic-optimizer.js: price window 2024-01-11T22:00Z - 2024-01-12T22:00Z (PT24H)
+heating-period-optimizer.js: Calculating heating need for the heating periods.
+heating-period.js: 2024-01-11T18:00+02:00[SYSTEM]: temperature -9.18, heating hours 3.50, flexibility: 0.5
+heating-period.js: 2024-01-12T00:00+02:00[SYSTEM]: temperature -9.75, heating hours 3.59, flexibility: 0.5
+heating-period.js: 2024-01-12T06:00+02:00[SYSTEM]: temperature -5.92, heating hours 2.99, flexibility: 0.5
+heating-period.js: 2024-01-12T12:00+02:00[SYSTEM]: temperature -5.33, heating hours 2.89, flexibility: 0.5
+heating-period.js: 2024-01-12T18:00+02:00[SYSTEM]: temperature -11.78, heating hours 3.91, flexibility: 0.5
+heating-period.js: 2024-01-13T00:00+02:00[SYSTEM]: temperature -16.83, heating hours 4.71, flexibility: 0.5
+heating-period.js: 2024-01-13T06:00+02:00[SYSTEM]: temperature -11.33, heating hours 3.84, flexibility: 0.5
+heating-period-optimizer.js: Checking for significant temperature drops...
+heating-period-optimizer.js: Big temperature drop detected after period starting at 2024-01-12T12:00+02:00[SYSTEM], adjusting heating hours and flexibility of this and next two periods.
+heating-period-optimizer.js: Temperature drop detected after period starting at 2024-01-12T18:00+02:00[SYSTEM], adjusting flexibility of this and next period.
+
+```
+heating-period-optimizer.js: Heating periods after temperature drop compensations:
+heating-period.js: 2024-01-11T18:00+02:00[SYSTEM]: temperature -9.18, heating hours 3.50, flexibility: 0.5
+heating-period.js: 2024-01-12T00:00+02:00[SYSTEM]: temperature -9.75, heating hours 3.59, flexibility: 0.5
+heating-period.js: 2024-01-12T06:00+02:00[SYSTEM]: temperature -5.92, heating hours 2.99, flexibility: 0.5
+heating-period.js: 2024-01-12T12:00+02:00[SYSTEM]: temperature -5.33, heating hours 3.91, flexibility: 0
+heating-period.js: 2024-01-12T18:00+02:00[SYSTEM]: temperature -11.78, heating hours 4.71, flexibility: 0
+heating-period.js: 2024-01-13T00:00+02:00[SYSTEM]: temperature -16.83, heating hours 4.71, flexibility: 0
+heating-period.js: 2024-01-13T06:00+02:00[SYSTEM]: temperature -11.33, heating hours 3.84, flexibility: 0.5
+heating-period-optimizer.js: Optimizing the non-flexible heating need.
+generic-optimizer.js: allow PT2H in slots of PT15M between 2024-01-12T00:00+02:00[SYSTEM] and 2024-01-12T07:00+02:00[SYSTEM]
+generic-optimizer.js: allow PT1H30M in slots of PT15M between 2024-01-12T05:00+02:00[SYSTEM] and 2024-01-12T13:00+02:00[SYSTEM]
+generic-optimizer.js: allow PT4H in slots of PT15M between 2024-01-12T11:00+02:00[SYSTEM] and 2024-01-12T19:00+02:00[SYSTEM]
+generic-optimizer.js: allow PT4H45M in slots of PT15M between 2024-01-12T17:00+02:00[SYSTEM] and 2024-01-13T00:00+02:00[SYSTEM]
+heating-period-optimizer.js: Optimizing the flexible heating need.
+generic-optimizer.js: allow PT3H30M in slots of PT15M between 2024-01-12T00:00+02:00[SYSTEM] and 2024-01-13T00:00+02:00[SYSTEM]
+generic-optimizer.js: block all remaining...
+heating-period-optimizer.js: Checking if there are too short heating periods...
+heating-period-optimizer.js: Checking if there are short gaps...
+heating-period-optimizer.js: PT15M gap starting at 2024-01-12T17:45Z
+heating-period-optimizer.js: Shift heating period to the right.
+heating-period-optimizer.js: Checking if there are short gaps...
+influx.js: Preparing to write 96 points to the database for HeatPumpCompressorControl
+```
+
