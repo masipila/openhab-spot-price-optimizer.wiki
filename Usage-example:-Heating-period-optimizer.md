@@ -59,4 +59,8 @@ As mentioned in the beginning of the page, one of the optimization objectives is
 On this example day, there is only one short gap at 19:45 as illustrated in the figure below. 
 
 ![image](https://github.com/user-attachments/assets/d0a0b7a2-9f83-4644-a67a-24338a328eb9)
- 
+
+The algorithm has a couple of more configuration parameters:
+* Threshold for minimum heating time: I use 0.5 hours as the minimum heating time. If there is a shorter heating time than this, the algorithm will shift this heating time either left or right, depending which is cheaper. The minimum heating time threshold is configurable and can be omitted if short heating times is not a concern.
+* Threshold for short gaps: I use 1 hour as this threshold. If there is a heating gap which is 1 hour or shorter, the heating periods around this gap will be merged.
+* For both shifts (avoid short heating, avoid short break), there is a configurable price limit which prevents the merging from happening if the price difference is higher than the limit. The purpose of this limit is to prevent merging happening if there is for example a 1h break in the heating for the highest price peak of the day.
