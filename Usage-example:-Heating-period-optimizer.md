@@ -65,7 +65,13 @@ The algorithm has a couple of more configuration parameters:
 * Threshold for short gaps: I use 1 hour as this threshold. If there is a heating gap which is 1 hour or shorter, the heating periods around this gap will be merged.
 * For both shifts (avoid short heating, avoid short break), there is a configurable price limit which prevents the merging from happening if the price difference is higher than the limit. The purpose of this limit is to prevent merging happening if there is for example a 1h break in the heating for the highest price peak of the day.
 
-# Rule for using the Heating Period Optimizer
+# Rule script for using the Heating Period Optimizer
+* Create a Rule called `Heatpump compressor optimizer` 
+* Add an inline script action to the Rule.
+* Select ECMAScript as the scripting language (ECMAScript 262 Edition 11)
+* Copy-paste the following script as the Script Action
+* All you need to do is to update the required and optional optimization parameters. 
+
 This Rule does not need any helper Items. Of course nothing stops you from creating Items for the configuration parameters, but that is left as an exercise to you.
 
 ```Javascript
@@ -114,3 +120,6 @@ heatingPeriodOptimizer.optimize();
 var points = heatingPeriodOptimizer.getControlPoints();
 influx.writePoints(parameters.controlItem, points);
 ```
+
+# Support requests
+As this documentation page illustrates, the optimization algorithm is an advanced
