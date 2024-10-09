@@ -1,3 +1,5 @@
+_**PeakPeriodOptimizer is deprecated and will not receive further updates. The algorithm is kept for backwards compatibility reasons but all users are encouraged to migrate to Heating Period Optimizer which is much more advanced than Peak Period Optimizer.**_
+
 This documentation page gives an example how to use the `PeakPeriodOptimizer` class of the `openhab-spot-price-optimizer` to optimize the heating of a house.
 
 ![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/4459aa1e-9524-4b95-83c5-a11007781d64)
