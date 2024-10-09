@@ -24,34 +24,34 @@ Note: If you make changes to the javascript files (inluding config.js), you must
 ## Inline script action for fetching the weather forecast
 
 ```Javascript
-// Load modules. Database connection parameters must be defined in config.js.
-FMI = require('openhab-spot-price-optimizer/fmi.js');
-Influx = require('openhab-spot-price-optimizer/influx.js');
+// Load modules.
+var { FMI } = require('openhab-spot-price-optimizer/fmi.js');
+var { Influx } = require('openhab-spot-price-optimizer/influx.js');
 
-// Create objects.
-fmi = new FMI.FMI();
-influx = new Influx.Influx();
+// Create services.
+var fmi = new FMI();
+var influx = new Influx();
 
 // Read weather forecast from the API. The place must be recognized by FMI API.
-place = 'veini';
-xml = fmi.makeApiCall(place);
+var place = 'veini';
+var xml = fmi.makeApiCall(place);
 
-// temperature is stored to influxdb with lowercase for backwards compatibility.
-Temperature = fmi.preparePoints(xml, 'Temperature');
+// Write the Temperature points to InfluxDB
+var Temperature = fmi.preparePoints(xml, 'Temperature');
 influx.writePoints('FMIForecastTemperature', Temperature);
 
 // Uncomment the additional attributes you need but remember to create Items for them first!
 
-// PrecipitationAmount = fmi.preparePoints(xml, 'PrecipitationAmount');
+// var PrecipitationAmount = fmi.preparePoints(xml, 'PrecipitationAmount');
 // influx.writePoints('FMIForecastPrecipitationAmount', PrecipitationAmount);
 
-// WindSpeedMS = fmi.preparePoints(xml, 'WindSpeedMS');
+// var WindSpeedMS = fmi.preparePoints(xml, 'WindSpeedMS');
 // influx.writePoints('FMIForecastWindSpeedMS', WindSpeedMS);
 
-// TotalCloudCover = fmi.preparePoints(xml, 'TotalCloudCover');
+// var TotalCloudCover = fmi.preparePoints(xml, 'TotalCloudCover');
 // influx.writePoints('FMIForecastTotalCloudCover', TotalCloudCover);
 
-// WindChillTemp = fmi.calculateWindChillTempPoints(Temperature, WindSpeedMS);
+// var WindChillTemp = fmi.calculateWindChillTempPoints(Temperature, WindSpeedMS);
 // influx.writePoints('FMIForecastWindChillTemp', WindChillTemp);
 ```
 
