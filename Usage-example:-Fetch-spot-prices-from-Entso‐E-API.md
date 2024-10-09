@@ -67,29 +67,33 @@ The total price of electricity usually consists of the spot price, local network
 Add a second inline script action to your `FetchSpotPrices` Rule with the following code:
 
 ```Javascript
-// Load modules. Influx connection parameters must be configured in config.js
-Influx = require('openhab-spot-price-optimizer/influx.js');
-TariffCalculator = require('openhab-spot-price-optimizer/tariff-calculator.js'); 
+// Load modules.
+var { Influx } = require('openhab-spot-price-optimizer/influx.js');
+var { TariffCalculator } = require('openhab-spot-price-optimizer/tariff-calculator.js'); 
 
-// Create objects.
-influx = new Influx.Influx();
-tariffCalculator = new TariffCalculator.TariffCalculator(); 
+// Create services.
+var influx = new Influx();
+var tariffCalculator = new TariffCalculator(); 
 
 // Calculate distribution fees from yesterday 00:00 to day after tomorrow 00:00.
-start = time.toZDT('00:00').minusDays(1);
-end = time.toZDT('00:00').plusDays(2);
-priceParams = {
-  'price1': 4.18,
-  'price2': 1.71,
-  'tax': 2.73
+var start = time.toZDT('00:00').minusDays(1);
+var end = time.toZDT('00:00').plusDays(2);
+
+// Define your tariffs here.
+var priceParams = {
+  'price1': 3.60,
+  'price2': 1.31,
+  'tax': 2.83
 };
-distributionPrices = tariffCalculator.getPrices(start, end, 'seasonal', priceParams);
+
+// Calculate distribution price and save them to the database.
+var distributionPrices = tariffCalculator.getPrices(start, end, 'seasonal', priceParams);
 influx.writePoints('DistributionPrice', distributionPrices);
 
-// Calculate TotalPrices
-spotPrices = influx.getPoints('SpotPrice', start, end);
-distributionPrices = influx.getPoints('DistributionPrice', start, end);
-totalPrices = tariffCalculator.getTotalPrices(spotPrices, distributionPrices);
+// Calculate TotalPrices and save them to the database.
+var spotPrices = influx.getPoints('SpotPrice', start, end);
+var distributionPrices = influx.getPoints('DistributionPrice', start, end);
+var totalPrices = tariffCalculator.getTotalPrices(spotPrices, distributionPrices);
 influx.writePoints('TotalPrice', totalPrices);
 ```
 
