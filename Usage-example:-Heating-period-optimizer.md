@@ -125,6 +125,8 @@ influx.writePoints(parameters.controlItem, points);
 ```
 
 # Analyzing the results
+
+## Using the logs to understand the results
 As this documentation page illustrates, the optimization algorithm is quite advanced and has multiple steps. Therefore it is not always obvious at first glance why the heating is ON or OFF for some individual time slot. Below is an example output of the logs for the same day which is discussed in this documentation. Note that some timestamps are on local time zone and some timestamps are on UTC. The letter Z means that the timestamp is on UTC.
 
 ```
@@ -166,3 +168,20 @@ heating-period-optimizer.js: Checking if there are short gaps...
 influx.js: Preparing to write 96 points to the database for HeatPumpCompressorControl
 ```
 
+## Further debugging and analyzing tips
+If you want to analyze the algorithm behavior deeper, the second step after log analysis is to disable the short periods and gap shifting. The easiest way to do this is to set the `shiftPriceLimit` parameter to 0, which prevents the shifting from taking place.
+
+# Discussion about the algorithm
+Discussion on this algorithm is more than welcome on openHAB community forum, in this thread: TODO, add link
+
+However, I would appreciate if you would show some effort before asking questions like "why is this heating on during this expensive hour" by analyzing the logs before asking the question. It is possible that the algorithm has bugs, but the code is well isolated and there is covered by 134 automated test cases at the time this wiki page is written.
+
+# Support the development
+In addition to being home automation enthusiast, I'm also semi-professional athlete targeting the 2026 Winter Olympics in mixed doubles curling. If you like the Spot Price Optimizer and want to support our journey towards Milano-Cortina, you can do that by donating a sum of your choice to our curling club's bank account. 
+
+Kisakallio Curling Club ry (VAT ID FI30644384)
+IBAN: FI94 5280 0020 0319 02
+BIC: OKOYFIHH
+Message: openhab optimizer
+
+If you want to follow our Olympic run, you can [follow me on Instagram](https://www.instagram.com/sipila.markus/)
