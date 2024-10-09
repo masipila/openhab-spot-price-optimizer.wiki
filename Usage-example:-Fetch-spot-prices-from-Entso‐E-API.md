@@ -30,20 +30,20 @@ Notes:
 // Entso-E bidding zone and authentication token must be configured in config.js
 
 // Load modules.
-Entsoe = require('openhab-spot-price-optimizer/entsoe.js');
-Influx = require('openhab-spot-price-optimizer/influx.js');
+var { Entsoe } = require('openhab-spot-price-optimizer/entsoe.js');
+var { Influx } = require('openhab-spot-price-optimizer/influx.js');
 
-// Create objects.
-entsoe = new Entsoe.Entsoe();
-influx = new Influx.Influx();
+// Create services.
+var entsoe = new Entsoe();
+var influx = new Influx();
 
 // Multiplier for VAT. Adjust this to your country or leave as 1.0.
-vat = 1.24; 
+var vat = 1.255; 
 
 // Fetch spot prices from yesterday 00:00 to day after tomorrow 00:00. Save them as 'SpotPrice'.
-start = time.toZDT('00:00').minusDays(1);
-end = time.toZDT('00:00').plusDays(2);
-spotPrices = entsoe.getSpotPrices(start, end, vat);
+var start = time.toZDT('00:00').minusDays(1);
+var end = time.toZDT('00:00').plusDays(2);
+var spotPrices = entsoe.getSpotPrices(start, end, vat);
 influx.writePoints('SpotPrice', spotPrices);
 ```
 
