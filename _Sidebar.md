@@ -16,7 +16,8 @@
 
 ## Usage examples
 ### [GenericOptimizer usage example: water boiler](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
-### [PeakPeriodOptimizer usage example: heating a house](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-PeakPeriodOptimizer-%E2%80%90-Optimizing-heating-of-the-house)
+### [Heating Period Optimizer usage example: optimizing the heating of a house](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Heating-period-optimizer)
+### [PeakPeriodOptimizer usage example: heating a house (deprecated)](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-PeakPeriodOptimizer-%E2%80%90-Optimizing-heating-of-the-house)
 
 ## UI examples
 ### [Chart spot prices, temperature and control points](https://github.com/masipila/openhab-spot-price-optimizer/wiki/UI-example:-Chart-with-spot-prices,-temperature-and-control-points)
