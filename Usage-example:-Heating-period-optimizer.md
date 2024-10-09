@@ -64,3 +64,53 @@ The algorithm has a couple of more configuration parameters:
 * Threshold for minimum heating time: I use 0.5 hours as the minimum heating time. If there is a shorter heating time than this, the algorithm will shift this heating time either left or right, depending which is cheaper. The minimum heating time threshold is configurable and can be omitted if short heating times is not a concern.
 * Threshold for short gaps: I use 1 hour as this threshold. If there is a heating gap which is 1 hour or shorter, the heating periods around this gap will be merged.
 * For both shifts (avoid short heating, avoid short break), there is a configurable price limit which prevents the merging from happening if the price difference is higher than the limit. The purpose of this limit is to prevent merging happening if there is for example a 1h break in the heating for the highest price peak of the day.
+
+# Rule for using the Heating Period Optimizer
+This Rule does not need any helper Items. Of course nothing stops you from creating Items for the configuration parameters, but that is left as an exercise to you.
+
+```Javascript
+// Load modules.
+var { Influx }                 = require('openhab-spot-price-optimizer/influx.js');
+var { GenericOptimizer }       = require('openhab-spot-price-optimizer/generic-optimizer.js');
+var { HeatingCalculator }      = require('openhab-spot-price-optimizer/heating-calculator.js');
+var { HeatingPeriodOptimizer } = require('openhab-spot-price-optimizer/heating-period-optimizer.js');
+
+// Create services.
+var influx            = new Influx();
+var genericOptimizer  = new GenericOptimizer();
+var heatingCalculator = new HeatingCalculator();
+
+// Required optimization parameters
+var parameters = {};
+parameters.priceItem    = "TotalPrice";                // Name of the price item for optimizing. Example: "SpotPrice" or "TotalPrice".
+parameters.forecastItem = "FMIForecastTemperature";    // Name of the weather forecast item.     Example: "FMIForecastTemperature".
+parameters.controlItem  = "HeatPumpCompressorControl"; // Name of the control point item.        Example: "HeatPumpCompressorControl". 
+parameters.numberOfPeriods = 4;                        // Number of heating periods in a day.    Example: 4
+parameters.heatCurve = [                               // Heat curve:                           
+  {temperature : -25, hours: 24},                      // - When average temperature is -25°C or colder, heat 24 hours per day
+  {temperature :  13, hours: 0}                        // - When average temperature is +13°C or warmer, heat 0 hours per day
+];
+
+// Optional parameters below. You can remove these if you don't want to use these advanced features.
+parameters.dropThreshold   = 2;   // Threshold for significant temperature drops. Remove to disable.
+parameters.flexDefault     = 0.5; // Default amount of heating need which is considered flexbile. 0 means 0% and 1 means 100%. Default: 0.
+parameters.flexThreshold   = 1;   // Threshold (in hours) to consider heating need 100% flexible. Example: 1. Default 0.
+parameters.shortThreshold  = 0.5; // Minimun duration for heating. Shorter periods will be merged together. Remove to disable.
+parameters.gapThreshold    = 1;   // Merge two heating periods together if the gap between them is less than this, in hours. Example: 1. Default 0.
+parameters.shiftPriceLimit = 2;   // Allow heating period shifting only if the price difference is less than this. Example: 2. Default 0.
+
+// Actual optimization happens here. Do not modify anything below this line unless you know what you are doing.
+
+// If the script is called after 14.00, optimize tomorrow. Otherwise optimize today.
+var start = time.toZDT('00:00');
+if (time.toZDT().isBetweenTimes('14:00', '23:59')) {
+  start = start.plusDays(1);    
+}
+var end = start.plusDays(1);
+
+// Optimize the heating and save the control poitns to the database.
+var heatingPeriodOptimizer = new HeatingPeriodOptimizer(influx, genericOptimizer, heatingCalculator, start, end, parameters);
+heatingPeriodOptimizer.optimize();
+var points = heatingPeriodOptimizer.getControlPoints();
+influx.writePoints(parameters.controlItem, points);
+```
