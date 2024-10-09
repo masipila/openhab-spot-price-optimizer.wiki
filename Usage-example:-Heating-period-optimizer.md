@@ -125,7 +125,9 @@ influx.writePoints(parameters.controlItem, points);
 ```
 
 # Analyzing the results
-As this documentation page illustrates, the optimization algorithm is quite advanced and has multiple steps. Therefore it is not always obvious at first glance why the heating is ON or OFF for some individual time slot. Below is an example output of the logs for the same day which is discussed in this documentation.
+As this documentation page illustrates, the optimization algorithm is quite advanced and has multiple steps. Therefore it is not always obvious at first glance why the heating is ON or OFF for some individual time slot. Below is an example output of the logs for the same day which is discussed in this documentation. Note that some timestamps are on local time zone and some timestamps are on UTC. The letter Z means that the timestamp is on UTC.
+
+```
 heating-period-optimizer.js: Starting heating period optimizer...
 -----------------------------------------------------------------
 generic-optimizer.js: price window 2024-01-11T22:00Z - 2024-01-12T22:00Z (PT24H)
@@ -140,8 +142,6 @@ heating-period.js: 2024-01-13T06:00+02:00[SYSTEM]: temperature -11.33, heating h
 heating-period-optimizer.js: Checking for significant temperature drops...
 heating-period-optimizer.js: Big temperature drop detected after period starting at 2024-01-12T12:00+02:00[SYSTEM], adjusting heating hours and flexibility of this and next two periods.
 heating-period-optimizer.js: Temperature drop detected after period starting at 2024-01-12T18:00+02:00[SYSTEM], adjusting flexibility of this and next period.
-
-```
 heating-period-optimizer.js: Heating periods after temperature drop compensations:
 heating-period.js: 2024-01-11T18:00+02:00[SYSTEM]: temperature -9.18, heating hours 3.50, flexibility: 0.5
 heating-period.js: 2024-01-12T00:00+02:00[SYSTEM]: temperature -9.75, heating hours 3.59, flexibility: 0.5
