@@ -178,10 +178,9 @@ However, I would appreciate if you would show some effort before asking question
 
 # Support the development
 In addition to being home automation enthusiast, I'm also semi-professional athlete targeting the 2026 Winter Olympics in mixed doubles curling. If you like the Spot Price Optimizer and want to support our journey towards Milano-Cortina, you can do that by donating a sum of your choice to our curling club's bank account. 
-
-Kisakallio Curling Club ry (VAT ID FI30644384)
-IBAN: FI94 5280 0020 0319 02
-BIC: OKOYFIHH
-Message: openhab optimizer
+* Kisakallio Curling Club ry (VAT ID FI30644384)
+* IBAN: FI94 5280 0020 0319 02
+* BIC: OKOYFIHH
+* Message: openhab optimizer
 
 If you want to follow our Olympic run, you can [follow me on Instagram](https://www.instagram.com/sipila.markus/)
