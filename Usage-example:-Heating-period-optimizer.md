@@ -10,7 +10,7 @@ Let's use 12 January 2024 as an example day. In the figure below, the blue area 
 
 ![image](https://github.com/user-attachments/assets/d5d7f4ab-38be-451c-94a0-9963de2365b7)
 
-## Calculation of the heating needs
+## Step 1: Calculation of the heating needs
 
 The algorithm first divides the day into **heating periods** and calculates the **heating needs** for each period based on a **heating curve**, which defines how many hours the heating needs to be ON on different temperatures. Because are buildings are different, the optimization parameters are highly configurable. In this example, we divide the day into 4 x 6h heating periods and use a heating curve defined by two points:
 * When the average temperature of the day is -25, heating needs to be ON for 24 hours per day
@@ -21,7 +21,42 @@ The algorithm considers 50% of each period's heating need to be **flexible** and
 * There is a threshold in hours for warmer times of the year after which the whole heating need will be considered flexible.
 
 On this example days, the average temperatures and heating needs for the 4 x 6h periods are as follows:
-* 00:00 - 06:00: Avg temperature -9.75, heating need 3.59 hours
-* 06:00 - 12:00: Avg temperature -5.92, heating need 2.99 hours
-* 12:00 - 18:00: Avg temperature -5.33, heating need 2.89 hours
-* 18:00 - 00:00: Avg temperature -11.78, heating need 3.91 hours
+* Period 1, 00:00 - 06:00: Avg temperature -9.75, heating need 3.59 hours
+* Period 2, 06:00 - 12:00: Avg temperature -5.92, heating need 2.99 hours
+* Period 3, 12:00 - 18:00: Avg temperature -5.33, heating need 2.89 hours
+* Period 4, 18:00 - 00:00: Avg temperature -11.78, heating need 3.91 hours
+
+## Step 2: Analyzing big temperature drops
+As we can see, there is a big temperature drop in the evening as the average temperature drops to -11.78 degrees. What is not visible in the picture is that it's getting even colder on 13 January, the average temperature between 00:00 - 06:00 is -16.83 degrees.
+
+To ensure enough heating, the algorithm compares the average temperatures between the heating periods and when it detects a temperature drop of 2 degrees (configurable), the heating need and flexibility for each period is adjusted.
+* If there is a temperature drop between two consecutive heating periods (A to B is dropping by at least 2 degrees and B to C is dropping at least 2 degrees), the flexibility is set to 0 for all three affected heating periods A, B and C. Furthermore, the heating need of period A is updated to the original heating need of B, and heating need of period B is updated to the original value of heating need C.
+
+After these adjustments, the heating needs for our example day are as follows:
+* Period 1, 00:00 - 06:00: avg temperature -9.75, heating need 3.59, flexibility: 0.5
+* Period 2, 06:00 - 12:00: avg temperature -5.92, heating need 2.99, flexibility: 0.5
+* Period 3, 12:00 - 18:00: avg temperature -5.33, heating need 3.91, flexibility: 0 (3.91 hours is the original need of the next period)
+* Period 4, 18:00 - 00:00: avg temperature -11.78, heating need 4.71, flexibility: 0 (4.71 hours is the original need of the next period after midnight)
+
+## Step 3: Allocation of the non-flexible heating need
+The algorithm then allocates the non-flexible heating needs for each heating period in 15 minute increments, by finding the cheapest 15 minute slots. The heating need is rounded up to the closest 15 minute.
+
+Period 1: allow 2h in slots of 15 mins
+Period 2: allow 1h 30 min in slots of 15 mins
+Period 3: allow 4h in slots of 15 mins
+Period 4: allow 4h 45 min in slots of 15 mins
+
+## Step 4: Allocation of the flexible need
+After the non-flexible heating needs have been allocated, the algorithm allocates the flexible heating need. 
+
+On this example day the remaining, flexible heating need is 3h 30 minutes. The algorithm searches the cheapest 15 minute slots from the whole remaining day and allows heating for them.
+
+After the non-flexible and flexible heating needs have been allocated, the remaining 15 minute slots are blocked.
+
+## Step 5: Minimizing the compressor starts
+As mentioned in the beginning of the page, one of the optimization objectives is to minimize the compressor starts of traditional ON/OFF ground source heat pumps. According to some sources, the compressors tend to break after 100 000 starts, so it is not desired to have it running it short 15 minute periods, then stop for 15 minutes, only to start again for 15 minutes.
+
+On this example day, there is only one short gap at 19:45 as illustrated in the figure below. 
+
+![image](https://github.com/user-attachments/assets/d0a0b7a2-9f83-4644-a67a-24338a328eb9)
+ 
