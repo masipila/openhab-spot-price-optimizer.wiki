@@ -10,9 +10,16 @@ Let's use 12 January 2024 as an example day. In the figure below, the blue area 
 
 ![image](https://github.com/user-attachments/assets/d5d7f4ab-38be-451c-94a0-9963de2365b7)
 
-The algorithm first divides the day into **heating periods** and calculates the **heating needs** for each period based on a **heating curve**, which defines how many hours the heating needs to be ON on different temperatures. In this example, we divide the day into 4 x 6h heating periods and use a heating curve defined by two points:
+The algorithm first divides the day into **heating periods** and calculates the **heating needs** for each period based on a **heating curve**, which defines how many hours the heating needs to be ON on different temperatures. Because are buildings are different, the optimization parameters are highly configurable. In this example, we divide the day into 4 x 6h heating periods and use a heating curve defined by two points:
 * When the average temperature of the day is -25, heating needs to be ON for 24 hours per day
 * When the average temperature of the day is 13, heating needs to be ON for 0 hours per day.
 
+The algorithm considers 50% of each period's heating need to be **flexible** and the rest **non-flexible**. The idea here is to ensure that each heating period will have at least some minimum amount of heating, the non-flexible part. The flexibility is configurable in two ways:
+* The default flexibility, 50% in this example, is configurable between 0% and 100%.
+* There is a threshold in hours for warmer times of the year after which the whole heating need will be considered flexible.
 
-
+On this example days, the average temperatures and heating needs for the 4 x 6h periods are as follows:
+* 00:00 - 06:00: Avg temperature -9.75, heating need 3.59 hours
+* 06:00 - 12:00: Avg temperature -5.92, heating need 2.99 hours
+* 12:00 - 18:00: Avg temperature -5.33, heating need 2.89 hours
+* 18:00 - 00:00: Avg temperature -11.78, heating need 3.91 hours
