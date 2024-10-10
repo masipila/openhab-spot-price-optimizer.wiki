@@ -69,11 +69,12 @@ The algorithm has a couple of more configuration parameters:
 * For both shifts (avoid short heating, avoid short break), there is a configurable price limit which prevents the merging from happening if the price difference is higher than the limit. The purpose of this limit is to prevent merging happening if there is for example a 1h break in the heating for the highest price peak of the day.
 
 # Rule script for using the Heating Period Optimizer
-* Create a Rule called `Heatpump compressor optimizer` 
-* Add an inline script action to the Rule.
+* Go to edit the previously created `FetchSpotPrices` Rule and add a new Action as illustrated in the picture below.
+
+![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/0673a039-5f15-4eac-9864-fa7904ea5b40)
 * Select ECMAScript as the scripting language (ECMAScript 262 Edition 11)
 * Copy-paste the following script as the Script Action
-* All you need to do is to update the required and optional optimization parameters. 
+* All you need to touch in the code is to update the required and optional optimization parameters. 
 
 This Rule does not need any helper Items. Of course nothing stops you from creating Items for the configuration parameters, but that is left as an exercise to you.
 
@@ -124,7 +125,39 @@ var points = heatingPeriodOptimizer.getControlPoints();
 influx.writePoints(parameters.controlItem, points);
 ```
 
-# Analyzing the results
+# Create a Rule 'HeatPumpCompressorController' to toggle the compressor ON and OFF
+* This rule will run every 15 minutes and turn the compressor ON or OFF based on the current control point
+* If the compressor is currently OFF and the current control point is 1, the compressor will be turned ON and vice versa.
+
+![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/10146a9b-20ae-497d-a623-19f42064b170)
+
+## Inline script action for the rule
+```Javascript
+// Load modules.
+var { Influx } = require('openhab-spot-price-optimizer/influx.js');
+
+// Create services.
+var influx = new Influx();
+
+// Read the control value for the current hour from the database.
+var control = influx.getCurrentControl('HeatPumpCompressorControl');
+
+// HeatPumpCompressor: Send the commands if state change is needed.
+var HeatPumpCompressor = items.getItem("HeatPumpCompressor");
+if (HeatPumpCompressor.state == "ON" && control == 0) {
+  console.log("HeatPumpCompressor: Send OFF")
+  HeatPumpCompressor.sendCommand('OFF'); 
+}
+else if (HeatPumpCompressor.state == "OFF" && control == 1) {
+  console.log("HeatPumpCompressor: Send ON")
+  HeatPumpCompressor.sendCommand('ON');
+}
+else {
+  console.log("HeatPumpCompressor: No state change needed")
+}
+```
+
+# Analyzing the optimization results
 
 ## Using the logs to understand the results
 As this documentation page illustrates, the optimization algorithm is quite advanced and has multiple steps. Therefore it is not always obvious at first glance why the heating is ON or OFF for some individual time slot. Below is an example output of the logs for the same day which is discussed in this documentation. Note that some timestamps are on local time zone and some timestamps are on UTC. The letter Z means that the timestamp is on UTC.
@@ -172,7 +205,8 @@ influx.js: Preparing to write 96 points to the database for HeatPumpCompressorCo
 If you want to analyze the algorithm behavior deeper, the second step after log analysis is to disable the short periods and gap shifting. The easiest way to do this is to set the `shiftPriceLimit` parameter to 0, which prevents the shifting from taking place.
 
 # Discussion about the algorithm
-Discussion on this algorithm is more than welcome on openHAB community forum, in this thread: TODO, add link
+
+[Discussion about this algorithm is more than welcome on this thread at the openHAB community forum.](https://community.openhab.org/t/spot-price-optimizer-advanced-algorhitms-to-optimize-heating-charging-of-electric-vehicles-or-water-boilers/159539)
 
 However, I would appreciate if you would show some effort before asking questions like "why is this heating on during this expensive hour" by analyzing the logs before asking the question. It is possible that the algorithm has bugs, but the code is well isolated and there is covered by 134 automated test cases at the time this wiki page is written.
 
