@@ -12,26 +12,21 @@
   * Take a backup of this configuration file and store it in a safe place. If you ever update this npm package, it will override your config.js and you need to restore your backup.
 * You can now write openHAB Rules or Scripts to fetch the spot prices from Entso-E API, to fetch weather forecast from FMI API, calculate the needed amount of heating based on the weather forecast and use the optimization algorithms. See examples from separate wiki pages.
 
-# Update instructions from version 2.0.x to 3.x.x
-If you are upgrading from version 2.0.x to version 3, you need to use `npm install openhab-spot-price-optimizer@3` instead of `npm update`. Detailed instructions can be found below.
-
+# Update instructions
 * Go to the command line of your openHAB server and navigate to your openHAB `automation/js/node_modules/openhab-spot-price-optimizer` directory.
    * If you are using openHABian opearting system image, this is `/etc/openhab/automation/js/node_modules/openhab-spot-price-optimizer`
 * Take a backup of your `config.js` configuration file and save it outside of `/etc/openhab/automation/js`, for example your home directory.
 * Go to `automation/js` directory
+
+If you are upgrading from version 2.0.x to version 3:
+
 * Update the module to version 3 with command `npm install openhab-spot-price-optimizer@3`
-* Restore your configuration file `config.js` to `automation/js/node_modules/openhab-spot-price-optimizer/config.js`
-* Go to Settings / Rules on your openHAB installation. Re-save all Rules that use openhab-spot-price-optimizer to refresh openHAB javascript cache.
-* Test your rules and check your openHAB logs.
 
-# Update instructions from version 3.0.x to 3.0.x
-If you are updating a patch release, for example from 3.0.0 to 3.0.1 you can use `npm update`. Detailed instructions can be found below.
+If you are updating a patch release, for example from 3.0.0 to 3.0.1:
 
-* Go to the command line of your openHAB server and navigate to your openHAB `automation/js/node_modules/openhab-spot-price-optimizer` directory.
-   * If you are using openHABian opearting system image, this is `/etc/openhab/automation/js/node_modules/openhab-spot-price-optimizer`
-* Take a backup of your `config.js` configuration file and save it outside of `/etc/openhab/automation/js`, for example your home directory.
-* Go to `automation/js` directory
-* Update the module to the latest version with command `npm update`
+* Update the module the latest version with command `npm update`
+
+Restore your configuration file and refresh openHAB javascript cache:
 * Restore your configuration file `config.js` to `automation/js/node_modules/openhab-spot-price-optimizer/config.js`
 * Go to Settings / Rules on your openHAB installation. Re-save all Rules that use openhab-spot-price-optimizer to refresh openHAB javascript cache.
 * Test your rules and check your openHAB logs.
