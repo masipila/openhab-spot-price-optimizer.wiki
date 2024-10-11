@@ -20,7 +20,7 @@
 * If you are upgrading from version 2.0.x to version 3:
     * Update the module to version 3 with command `npm install openhab-spot-price-optimizer@3`
 * If you are updating a patch release, for example from 3.0.0 to 3.0.1:
-    * Update the module the latest version with command `npm update`
+    * Update the module the latest version with command `npm update openhab-spot-price-optimizer`
 * Restore your configuration file `config.js` to `automation/js/node_modules/openhab-spot-price-optimizer/config.js`
 * Go to Settings / Rules on your openHAB installation. Re-save all Rules that use openhab-spot-price-optimizer to refresh openHAB javascript cache.
 * Test your rules and check your openHAB logs.
