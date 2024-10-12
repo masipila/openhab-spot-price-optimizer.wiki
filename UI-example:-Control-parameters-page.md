@@ -115,10 +115,78 @@ canvas: []
 # Trigger the Rules when the Items on the Control Parameters page are changed
 The Control Parameters page is only an user interface for changing the values of the `BoilerHours`, `HeatPumpCompressorForceOn` and `HeatPumpCompressorForceOff` items. The Items don't do anything by themselves, you need to trigger a Rule when the values of these Items change.
 
-# Run the BoilerOptimizer Rule when the BoilerHours item change
-[Let's have a closer look at the example page for optimizing the boiler to the cheapest hours.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day#create-a-rule-boileroptimizer-to-calculate-the-control-points)
+## Run the BoilerOptimizer Rule when the BoilerHours item change
+[Let's have a closer look at the example page for optimizing the boiler to the cheapest hours.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day#create-a-rule-boileroptimizer-to-calculate-the-control-points). The Rule configuration looks like this 
 
-The Rule configuration looks like this 
 ![297786552-54faa316-2981-4112-b7bf-9f1a3a91e4d5](https://github.com/user-attachments/assets/51b293b4-4c54-41b9-8e71-21989300fcb7)
 
 So we have already configured the Rule `BoilerOptimizer` to be run every time when the Item `BoilerHours` change. In other words, there is nothing more that we need to do, this Control Parameters page only provides a nice user interface with a Stepper Card to update the `BoilerHours` Item!
+
+## Create a new Rule to force Heat Pump Compressor ON
+To force the Heat Pump Compressor ON or OFF, we do not want to run the whole optimization script again. Instead, we want to write _control points_ for the Item `HeatPumpCompressorControl`. So let's create a new Rule which is run when the Item `HeatPumpCompressorForceOn` is changed. This is the Item that we created above and which we can now update on the Control Parameters page. 
+
+![image](https://github.com/user-attachments/assets/529f2322-eb86-49fb-bb7a-9965d78cef02)
+
+The Script Action for this Rule is below. It reads the datetime from the Item `HeatPumpForcedOn` and writes 4 control points to the database with value `1`, which means that the heat pump compressor is allowed to run.
+
+```Javascript
+// Load modules. Database connection parameters must be defined in config.js.
+var Influx = require('openhab-spot-price-optimizer/influx.js');
+
+// Create service.
+var influx = new Influx();
+
+// Read the hour that should be forced ON from the Item.
+var item = items.getItem("HeatPumpForcedOn");
+var datetime = item.state;
+
+// Prepare 4 control points for each 15 minute slots of the given hour.
+var points = [];
+var resolution = time.Duration.parse('PT15M');
+
+for (var i=0; i < 4; i++) {
+  var point = {
+    datetime: time.toZDT(datetime).plus(resolution.multipliedBy(i)),
+    value: 1
+  }
+  points.push(point);
+}
+
+// Write the control point to the database.
+var item = 'HeatPumpCompressorControl';
+influx.writePoints(measurement, points);
+```
+## Create a new Rule to force Heat Pump Compressor OFF
+We also need to create a Rule which write control points when the item `HeatPumpForcedOff` is updated on the Control Parameters page.
+
+TODO: screenshot here.
+
+The Script Action for this Rule is below. It reads the datetime from the Item `HeatPumpForcedOff` and writes 4 control points to the database with value `0`, which means that the heat pump compressor is not allowed to run.
+
+```Javascript
+// Load modules. Database connection parameters must be defined in config.js.
+var Influx = require('openhab-spot-price-optimizer/influx.js');
+
+// Create service.
+var influx = new Influx();
+
+// Read the hour that should be forced ON from the Item.
+var item = items.getItem("HeatPumpForcedOff");
+var datetime = item.state;
+
+// Prepare 4 control points for each 15 minute slots of the given hour.
+var points = [];
+var resolution = time.Duration.parse('PT15M');
+
+for (var i=0; i < 4; i++) {
+  var point = {
+    datetime: time.toZDT(datetime).plus(resolution.multipliedBy(i)),
+    value: 0
+  }
+  points.push(point);
+}
+
+// Write the control point to the database.
+var item = 'HeatPumpCompressorControl';
+influx.writePoints(measurement, points);
+```
