@@ -102,7 +102,7 @@ canvas: []
 
 # Creating an Item and Rule for manual fine tuning
 
-Create an Item called `HeatPumpCompressorForceOn` 
+Create two Items called `HeatPumpCompressorForceOn` and `HeatPumpCompressorForceOff` so that the type of these items is `DateTime`. You can also add category, semantic class and semantic property for these items as shown in the screenshot below.  
 
 ![image](https://github.com/user-attachments/assets/79e81658-9165-457b-a97a-025a1fc773b6)
 
