@@ -7,13 +7,13 @@ This document provides detailed information about the methods available in the `
 # Table of Contents
 
 - [allowInPieces](#allowinpieces)
-- [blockInPieces](#blockinpieces)
 - [allowPeriod](#allowperiod)
+- [allowIndividualHours](#allowindividualhours)
+- [blockInPieces](#blockinpieces)
 - [blockPeriod](#blockperiod)
+- [blockIndividualHours](#blockindividualhours)
 - [allowAllRemaining](#allowallremaining)
 - [blockAllRemaining](#blockallremaining)
-- [allowIndividualHours](#allowindividualhours)
-- [blockIndividualHours](#blockindividualhours)
 - [optimizeInPieces](#optimizeinpieces)
 - [optimizePeriod](#optimizeperiod)
 
@@ -54,12 +54,12 @@ influx.writePoints('BoilerControl', points);
 
 Allows the cheapest individual slots, which does not have to be a consecutive period.
 
-## Parameters
+### Parameters
 * hours (float): Total duration to allow, in number of hours.
 * startConstraint (ZonedDateTime, optional): Earliest possible start time.
 * endConstraint (ZonedDateTime, optional): Latest possible end time.
 
-## Usage examples
+### Usage examples
 
 The item `BoilerHours` contains value 3.25. Find cheapest slots, which do not have to be a consecutive, block all remaining. 
 ```javascript
