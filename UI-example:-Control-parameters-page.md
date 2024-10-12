@@ -1,10 +1,11 @@
 The examples on other wiki pages include two use cases for `openhab-spot-price-optimizer`:
 - [Optimizing the heating of domestic hot water to the cheapes hours](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-water-boiler-using-a-contactor-and-relay-via-openHAB-GPIO-Binding)
-- [Optimizing the heating of the house to avoid morning and evening price peaks](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-Nibe-F1226-ground-source-heat-pump-using-a-relay-via-openHAB-GPIO-Binding)
+- [Optimizing the heating of the house ](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-Nibe-F1226-ground-source-heat-pump-using-a-relay-via-openHAB-GPIO-Binding)
 
 Both use cases involve _control parameters_ which are created as Items. These define for example how many hours of heating will be needed or how many hours the water boiler needs to be ON. This documentation page shows an example user interface which let you to adjust the values of these Items.
 
-![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/86b9c811-7344-4425-83c1-c5d5905d2b0d)
+![image](https://github.com/user-attachments/assets/f030dba4-c32d-445e-8cfa-87d92702ef70)
+
 
 # Create a new page
 - Go to settings and create a new layout page
