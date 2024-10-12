@@ -116,6 +116,39 @@ optimizer.allowPeriod(hours, earliestStart, latestEnd);
 optimizer.blockAllRemaining();
 ```
 Result:
-![image](https://github.com/user-attachments/assets/9fff52bd-da7f-4cee-a42e-b275e7a23a56)
+![image](https://github.com/user-attachments/assets/6ae493fa-76f0-45fe-be91-34e8a4f379af)
 
+# allowIndividualHours
 
+Allows the cheapest slots in chunks of one consecutive hour.
+
+### Parameters
+* hours (float): Total duration to allow, in number of hours.
+* startConstraint (ZonedDateTime, optional): Earliest possible start time.
+* endConstraint (ZonedDateTime, optional): Latest possible end time.
+
+### Usage example without start and end constraints
+
+The item `BoilerHours` contains value 3.25. The first slot will be 1.25h, two others will be 1h each. Block all remaining. 
+```javascript
+var item = items.getItem("BoilerHours");
+var hours = parseFloat(item.state);
+optimizer.allowIndividualHours(hours);
+optimizer.blockAllRemaining();
+```
+Result:
+![image](https://github.com/user-attachments/assets/7977c9a5-a1a7-4d08-93ad-f09ad7dd0b0b)
+
+### Usage example with start and end constraints
+The item `BoilerHours` contains value 3.25. Find cheapest hours between 00:00 and 06:00 tomorrow. The first slot will be 1.25h, two others will be 1h each. Block all remaining. 
+
+```javascript
+var item = items.getItem("BoilerHours");
+var hours = parseFloat(item.state);
+var earliestStart = time.toZDT('00:00').plusDays(1);
+var latestEnd = time.toZDT('06:00').plusDays(1);
+optimizer.allowIndividualHours(hours, earliestStart, latestEnd);
+optimizer.blockAllRemaining();
+```
+Result:
+![image](https://github.com/user-attachments/assets/3337fe4c-4b3c-4a9f-96d4-c776661e5ca0)
