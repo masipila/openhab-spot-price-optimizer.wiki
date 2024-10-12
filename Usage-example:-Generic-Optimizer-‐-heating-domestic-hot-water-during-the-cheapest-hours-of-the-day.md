@@ -48,32 +48,32 @@ As the name suggests, the `GenericOptimizer` algorithms are generic and can be u
 
 ```Javascript
 // Load modules. Database connection parameters must be defined in config.js.
-Influx = require('openhab-spot-price-optimizer/influx.js');
-GenericOptimizer = require('openhab-spot-price-optimizer/generic-optimizer.js');
+var { Influx } = require('openhab-spot-price-optimizer/influx.js');
+var { GenericOptimizer } = require('openhab-spot-price-optimizer/generic-optimizer.js');
 
-// Create objects.
-influx = new Influx.Influx();
-optimizer = new GenericOptimizer.GenericOptimizer('PT15M');
+// Create services.
+var influx = new Influx();
+var optimizer = new GenericOptimizer();
 
 //If the script is called after 14.00, optimize tomorrow. Otherwise optimize today.
-start = time.toZDT('00:00');
+var start = time.toZDT('00:00');
 if (time.toZDT().isBetweenTimes('14:00', '23:59')) {
   start = start.plusDays(1);    
 }
-stop = start.plusDays(1);
+var stop = start.plusDays(1);
 
 // Read spot prices from InfluxDB and pass them for the optimizer.
-prices = influx.getPoints('SpotPrice', start, stop);
+var prices = influx.getPoints('SpotPrice', start, stop);
 optimizer.setPrices(prices);
 
 // Read how many hours are needed from the BoilerHours item.
-item = items.getItem("BoilerHours");
-hours = Math.round(item.state);
+var item = items.getItem("BoilerHours");
+var hours = Math.round(item.state);
 
 // Optimize the control points and save them to the database.
 optimizer.allowPeriod(hours);
 optimizer.blockAllRemaining();
-points = optimizer.getControlPoints();
+var points = optimizer.getControlPoints();
 influx.writePoints('BoilerControl', points);
 ```
 
@@ -103,16 +103,16 @@ The `GenericOptimizer` optimizing class provides has the following methods:
 ## Inline script action for the rule
 ```Javascript
 // Load modules. Database connection parameters must be defined in config.js.
-Influx = require('openhab-spot-price-optimizer/influx.js');
+var { Influx } = require('openhab-spot-price-optimizer/influx.js');
 
-// Create objects.
-influx = new Influx.Influx();
+// Create services.
+var influx = new Influx();
 
 // Read the control value for the current hour from the database.
-control = influx.getCurrentControl('BoilerControl');
+var control = influx.getCurrentControl('BoilerControl');
 
 // BoilerPower: Send the commands if state change is needed.
-BoilerPower = items.getItem("BoilerPower");
+var BoilerPower = items.getItem("BoilerPower");
 if (BoilerPower.state == "ON" && control == 0) {
   console.log("BoilerPower: Send OFF")
   BoilerPower.sendCommand('OFF');
@@ -131,13 +131,13 @@ When developing your solution and experimenting, you might want to delete points
 
 ```Javascript
 // Load modules. Database connection parameters must be defined in config.js.
-Influx = require('openhab-spot-price-optimizer/influx.js');
+var { Influx } = require('openhab-spot-price-optimizer/influx.js');
 
-// Create objects.
-influx = new Influx.Influx();
+// Create services.
+var influx = new Influx();
 
 // Delete BoilerControl points for today.
-start = time.toZDT('00:00');
-stop = start.plusDays(1);
+var start = time.toZDT('00:00');
+var stop = start.plusDays(1);
 influx.deletePoints('BoilerControl', start, stop);
 ```
