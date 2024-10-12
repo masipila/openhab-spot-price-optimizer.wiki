@@ -78,7 +78,8 @@ influx.writePoints('BoilerControl', points);
 ```
 
 # Optimization algorithms provided by GenericOptimizer
-The `GenericOptimizer` optimizing class provides has the following methods:
+The `GenericOptimizer` optimizing class provides has the following methods
+
 * `allowIndividualHours(N)`: Finds N cheapest hours and allows them.
 * `allowPeriod(N)`: Finds the cheapest consequtive N hour period and allows it.
 * `blockIndividualHours(N)`: Finds N most expensive hours and blocks them.
