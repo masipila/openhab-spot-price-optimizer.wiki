@@ -127,7 +127,7 @@ To force the Heat Pump Compressor ON or OFF, we do not want to run the whole opt
 
 ![image](https://github.com/user-attachments/assets/6ae73907-03e1-4b9e-8eb4-361425411932)
 
-The Script Action for this Rule is below. It reads the datetime from the Item `HeatPumpForcedOn` and writes 4 control points to the database with value `1`, which means that the heat pump compressor is allowed to run.
+The Script Action for this Rule is below (scripting language is again ECMAScript). It reads the datetime from the Item `HeatPumpForcedOn` and writes 4 control points to the database with value `1`, which means that the heat pump compressor is allowed to run.
 
 ```Javascript
 // Load modules. Database connection parameters must be defined in config.js.
@@ -159,9 +159,9 @@ influx.writePoints(item, points);
 ## Create a new Rule to force Heat Pump Compressor OFF
 We also need to create a Rule which write control points when the item `HeatPumpForcedOff` is updated on the Control Parameters page.
 
-TODO: screenshot here.
+![image](https://github.com/user-attachments/assets/92c2643d-c618-474c-8125-99fbcee8b156)
 
-The Script Action for this Rule is below. It reads the datetime from the Item `HeatPumpForcedOff` and writes 4 control points to the database with value `0`, which means that the heat pump compressor is not allowed to run.
+The Script Action (scripting language is again ECMAScript) for this Rule is below. It reads the datetime from the Item `HeatPumpForcedOff` and writes 4 control points to the database with value `0`, which means that the heat pump compressor is not allowed to run.
 
 ```Javascript
 // Load modules. Database connection parameters must be defined in config.js.
