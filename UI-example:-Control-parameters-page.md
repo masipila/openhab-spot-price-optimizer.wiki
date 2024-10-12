@@ -17,7 +17,7 @@ Create two Items called `HeatPumpCompressorForceOn` and `HeatPumpCompressorForce
 
 ![image](https://github.com/user-attachments/assets/79e81658-9165-457b-a97a-025a1fc773b6)
 
-# Create a new page
+# Create a new Control Parameters page and add it to the sidebar
 - Go to settings and create a new layout page
 - Give a name to the page, for example _Control Parameters_ and make it visible in the sidebar
 - The openHAB user interface for configuring the page content may feel a bit confusing in the beginning, but we want to create
