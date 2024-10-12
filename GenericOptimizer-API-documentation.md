@@ -278,3 +278,4 @@ optimizer.blockAllRemaining();
 Result:
 ![image](https://github.com/user-attachments/assets/82200502-48d1-4f69-9d20-333c490fbd21)
 
+This is actually how the [HeatingPeriodOptimize](./Usage-example:-Heating-period-optimizer) works
