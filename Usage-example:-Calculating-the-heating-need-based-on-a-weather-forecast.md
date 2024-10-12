@@ -1,3 +1,5 @@
+_**This documentation page is related to the deprecated PeakPeriodOptimizer. The currently recommended HeatingPeriodOptimizer calculates the heating needs dynamically and the Items and Rules described on this page are no longer needed with HeatingPeriodOptimizer.**_
+
 Heating of a house is dependent to the outside temperature. The colder it is outside, the more heating will be needed.
 
 This example shows how to calculate how much heating is needed based on the weather forecast. The result will be stored to an item call `HeatingHours` so that this value can then be used in other Rules which do the actual heating optimization.
