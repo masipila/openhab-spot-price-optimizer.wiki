@@ -19,20 +19,63 @@ This document provides detailed information about the methods available in the `
 
 ---
 
+# Complete example
+All usage example below assume that you have created the GenericOptimizer service and you have passed the prices for it like in the full example below.
+
+```Javascript
+// Load modules. Database connection parameters must be defined in config.js.
+var { Influx } = require('openhab-spot-price-optimizer/influx.js');
+var { GenericOptimizer } = require('openhab-spot-price-optimizer/generic-optimizer.js');
+
+// Create services.
+var influx = new Influx();
+var optimizer = new GenericOptimizer();
+
+// Optimize tomorrow.
+var start = time.toZDT('00:00').plusDays(1);
+var stop = start.plusDays(1);
+
+// Read spot prices from InfluxDB and pass them for the optimizer.
+prices = influx.getPoints('SpotPrice', start, stop);
+optimizer.setPrices(prices);
+
+// Read how many hours are needed from the BoilerHours item.
+var item = items.getItem("BoilerHours");
+var hours = Math.round(item.state);
+
+// Optimize the control points and save them to the database.
+optimizer.allowPeriod(hours);
+optimizer.blockAllRemaining();
+var points = optimizer.getControlPoints();
+influx.writePoints('BoilerControl', points);
+```
+
 # allowInPieces
 
-Allows the cheapest individual slots.
+Allows the cheapest individual slots, which does not have to be a consecutive period.
 
 Wrapper function for `optimizeInPieces`.
 
 Input parameter is taken as a number (instead of a `Duration`) so that it's easier to pass the value from an Item.
 
-## Syntax
-
-```javascript
-allowInPieces(hours, startConstraint = null, endConstraint = null)
-```
 ## Parameters
 * hours (float): Total duration to allow, in number of hours.
 * startConstraint (ZonedDateTime, optional): Earliest possible start time.
 * endConstraint (ZonedDateTime, optional): Latest possible end time.
+
+## Usage examples
+
+Allow 3.25 cheapest hours, which does not have to be a consecutive period.  
+```javascript
+var hours = 3.25;
+optimizer.allowInPieces(hours);
+```
+
+Allow 3.25 hours, between 00:00 and 06:00 tomorrow, which does not have to be a consecutive period.  
+```javascript
+var hours = 3.25;
+var earliestStart = time.toZDT('00:00').plusDays(1);
+var lastestEnd = time.toZDT('06:00').plusDays(1);
+optimizer.allowInPieces(hours, earliestStart, latestEnd);
+```
+
