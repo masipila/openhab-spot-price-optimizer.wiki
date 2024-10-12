@@ -61,7 +61,7 @@ Allows the cheapest individual slots, which does not have to be a consecutive pe
 
 ### Usage examples
 
-The item `BoilerHours` contains value 3.25. Find cheapest slots, which do not have to be a consecutive, block all remaining. 
+The item `BoilerHours` contains value 3.25. Find cheapest slots from the entire optimization window, which do not have to be a consecutive, block all remaining. 
 ```javascript
 var item = items.getItem("BoilerHours");
 var hours = parseFloat(item.state);
