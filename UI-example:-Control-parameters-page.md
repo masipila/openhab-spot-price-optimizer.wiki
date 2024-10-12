@@ -10,6 +10,13 @@ This wiki page shows how to create an openHAB Page shown in the screenshot below
 
 ![image](https://github.com/user-attachments/assets/f030dba4-c32d-445e-8cfa-87d92702ef70)
 
+# Create Items for forcing the heat pump compressor control points ON or OFF
+Before we proceed to creating the actual openHAB Page, let's create two new Items for forcing the heat pump compressor ON or OFF at a given time.
+
+Create two Items called `HeatPumpCompressorForceOn` and `HeatPumpCompressorForceOff` so that the type of these items is `DateTime`. You can also add category, semantic class and semantic property for these items as shown in the screenshot below.  
+
+![image](https://github.com/user-attachments/assets/79e81658-9165-457b-a97a-025a1fc773b6)
+
 # Create a new page
 - Go to settings and create a new layout page
 - Give a name to the page, for example _Control Parameters_ and make it visible in the sidebar
@@ -104,9 +111,4 @@ canvas: []
 ```
 
 
-# Creating an Item and Rule for manual fine tuning
-
-Create two Items called `HeatPumpCompressorForceOn` and `HeatPumpCompressorForceOff` so that the type of these items is `DateTime`. You can also add category, semantic class and semantic property for these items as shown in the screenshot below.  
-
-![image](https://github.com/user-attachments/assets/79e81658-9165-457b-a97a-025a1fc773b6)
 
