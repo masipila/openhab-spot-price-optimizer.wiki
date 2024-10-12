@@ -131,13 +131,13 @@ The Script Action for this Rule is below. It reads the datetime from the Item `H
 
 ```Javascript
 // Load modules. Database connection parameters must be defined in config.js.
-var Influx = require('openhab-spot-price-optimizer/influx.js');
+var { Influx } = require('openhab-spot-price-optimizer/influx.js');
 
 // Create service.
 var influx = new Influx();
 
 // Read the hour that should be forced ON from the Item.
-var item = items.getItem("HeatPumpForcedOn");
+var item = items.getItem("HeatPumpCompressorForceOn");
 var datetime = item.state;
 
 // Prepare 4 control points for each 15 minute slots of the given hour.
@@ -154,7 +154,7 @@ for (var i=0; i < 4; i++) {
 
 // Write the control point to the database.
 var item = 'HeatPumpCompressorControl';
-influx.writePoints(measurement, points);
+influx.writePoints(item, points);
 ```
 ## Create a new Rule to force Heat Pump Compressor OFF
 We also need to create a Rule which write control points when the item `HeatPumpForcedOff` is updated on the Control Parameters page.
@@ -165,13 +165,13 @@ The Script Action for this Rule is below. It reads the datetime from the Item `H
 
 ```Javascript
 // Load modules. Database connection parameters must be defined in config.js.
-var Influx = require('openhab-spot-price-optimizer/influx.js');
+var { Influx } = require('openhab-spot-price-optimizer/influx.js');
 
 // Create service.
 var influx = new Influx();
 
 // Read the hour that should be forced ON from the Item.
-var item = items.getItem("HeatPumpForcedOff");
+var item = items.getItem("HeatPumpCompressorForceOff");
 var datetime = item.state;
 
 // Prepare 4 control points for each 15 minute slots of the given hour.
@@ -188,5 +188,5 @@ for (var i=0; i < 4; i++) {
 
 // Write the control point to the database.
 var item = 'HeatPumpCompressorControl';
-influx.writePoints(measurement, points);
+influx.writePoints(item, points);
 ```
