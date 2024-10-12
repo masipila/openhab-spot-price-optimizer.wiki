@@ -125,7 +125,7 @@ So we have already configured the Rule `BoilerOptimizer` to be run every time wh
 ## Create a new Rule to force Heat Pump Compressor ON
 To force the Heat Pump Compressor ON or OFF, we do not want to run the whole optimization script again. Instead, we want to write _control points_ for the Item `HeatPumpCompressorControl`. So let's create a new Rule which is run when the Item `HeatPumpCompressorForceOn` is changed. This is the Item that we created above and which we can now update on the Control Parameters page. 
 
-![image](https://github.com/user-attachments/assets/529f2322-eb86-49fb-bb7a-9965d78cef02)
+![image](https://github.com/user-attachments/assets/6ae73907-03e1-4b9e-8eb4-361425411932)
 
 The Script Action for this Rule is below. It reads the datetime from the Item `HeatPumpForcedOn` and writes 4 control points to the database with value `1`, which means that the heat pump compressor is allowed to run.
 
