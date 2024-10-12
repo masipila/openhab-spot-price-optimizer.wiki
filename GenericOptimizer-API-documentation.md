@@ -59,7 +59,7 @@ Allows the cheapest individual slots, which does not have to be a consecutive pe
 * startConstraint (ZonedDateTime, optional): Earliest possible start time.
 * endConstraint (ZonedDateTime, optional): Latest possible end time.
 
-### Usage examples
+### Usage example without start and end constraints
 
 The item `BoilerHours` contains value 3.25. Find cheapest slots from the entire optimization window, which do not have to be a consecutive, block all remaining. 
 ```javascript
@@ -71,6 +71,7 @@ optimizer.blockAllRemaining();
 Result:
 ![image](https://github.com/user-attachments/assets/63bc33e4-3fa6-411a-ba5e-9e200202d751)
 
+### Usage example with start and end constraints
 The item `BoilerHours` contains value 3.25. Find cheapest slots between 00:00 and 06:00 tomorrow, which do not have to be a consecutive period, block all remaining.
 ```javascript
 var item = items.getItem("BoilerHours");
