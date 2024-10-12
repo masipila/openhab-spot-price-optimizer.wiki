@@ -24,7 +24,13 @@ Create two Items called `HeatPumpCompressorForceOn` and `HeatPumpCompressorForce
 -- A Block
 -- Which will contain a Row
 -- Which will contain a Column
--- And the Column will contain a Stepper Card which has the plus and minus buttons to adjust the value of the selected Item
+-- And the Column will contain a Stepper Card which has the plus and minus buttons to adjust the value of the `BoilerHours` Item
+
+For the date and time pickers for heat pump compressor, we want to create 
+- A Block
+- Which will contain a Row
+- Which will contain a Column
+- And the Column will contain a Input card for selecting a datetime on the local timezone to update `HeatPumpCompressorForceOn` and `HeatPumpCompressorForceOff` Items
 
 ![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/11bca8c9-0447-4666-bbe5-ef5eaff44821)
 
