@@ -116,7 +116,7 @@ canvas: []
 The Control Parameters page is only an user interface for changing the values of the `BoilerHours`, `HeatPumpCompressorForceOn` and `HeatPumpCompressorForceOff` items. The Items don't do anything by themselves, you need to trigger a Rule when the values of these Items change.
 
 ## Run the BoilerOptimizer Rule when the BoilerHours item change
-[Let's have a closer look at the example page for optimizing the boiler to the cheapest hours.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day#create-a-rule-boileroptimizer-to-calculate-the-control-points). The Rule configuration looks like this 
+[Let's have a closer look at the example page for optimizing the boiler to the cheapest hours.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day#create-a-rule-boileroptimizer-to-calculate-the-control-points). The Rule that we created on that page looks like this:
 
 ![297786552-54faa316-2981-4112-b7bf-9f1a3a91e4d5](https://github.com/user-attachments/assets/51b293b4-4c54-41b9-8e71-21989300fcb7)
 
