@@ -278,4 +278,11 @@ optimizer.blockAllRemaining();
 Result:
 ![image](https://github.com/user-attachments/assets/82200502-48d1-4f69-9d20-333c490fbd21)
 
-This is actually how the [HeatingPeriodOptimize](./Usage-example:-Heating-period-optimizer) works
+This is actually how the [HeatingPeriodOptimize](./Usage-example:-Heating-period-optimizer) works.
+- It divides the day into N periods (we used 3x8h in this example)
+- It calculates the heating need for each period based on the period-specific weather forecast
+- It divides the heating need into flexible and non-flexible parts
+- For each heating period, it finds the individual cheapest slots for the non-flexible heating need using the `allowInPieces` method, using the start and end constraints
+- After all non-flexible heating needs have been allocated, it uses the `allowInPieces` method to allocate all flexible heating needs without start and end constraints
+- And finally it blocks all remaining slot.
+- (Additionally it has the mechanisms to avoid too short heating periods / merging two heating periods if there is too short gap between heating periods, but these are explained on the HeatingPeriodOptimizer page)
