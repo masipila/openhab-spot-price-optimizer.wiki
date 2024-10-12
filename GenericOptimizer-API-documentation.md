@@ -84,4 +84,38 @@ optimizer.blockAllRemaining();
 Result:
 ![image](https://github.com/user-attachments/assets/30bc74e3-145c-4873-b439-6ede0e002c53)
 
+# allowPeriod
+
+Allows the cheapest consecutive period.
+
+### Parameters
+* hours (float): Total duration to allow, in number of hours.
+* startConstraint (ZonedDateTime, optional): Earliest possible start time.
+* endConstraint (ZonedDateTime, optional): Latest possible end time.
+
+### Usage example without start and end constraints
+
+The item `BoilerHours` contains value 3.25. Find cheapest consecutive period from the entire optimization window, block all remaining. 
+```javascript
+var item = items.getItem("BoilerHours");
+var hours = parseFloat(item.state);
+optimizer.allowPeriod(hours);
+optimizer.blockAllRemaining();
+```
+Result:
+![image](https://github.com/user-attachments/assets/6a299e83-0e31-4309-86e5-23e3fca9c985)
+
+### Usage example with start and end constraints
+The item `BoilerHours` contains value 3.25. Find cheapest consecutive period between 00:00 and 06:00 tomorrow, block all remaining.
+```javascript
+var item = items.getItem("BoilerHours");
+var hours = parseFloat(item.state);
+var earliestStart = time.toZDT('00:00').plusDays(1);
+var latestEnd = time.toZDT('06:00').plusDays(1);
+optimizer.allowPeriod(hours, earliestStart, latestEnd);
+optimizer.blockAllRemaining();
+```
+Result:
+![image](https://github.com/user-attachments/assets/9fff52bd-da7f-4cee-a42e-b275e7a23a56)
+
 
