@@ -1,8 +1,12 @@
 The examples on other wiki pages include two use cases for `openhab-spot-price-optimizer`:
-- [Optimizing the heating of domestic hot water to the cheapes hours](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-water-boiler-using-a-contactor-and-relay-via-openHAB-GPIO-Binding)
-- [Optimizing the heating of the house ](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-Nibe-F1226-ground-source-heat-pump-using-a-relay-via-openHAB-GPIO-Binding)
+- [Optimizing the heating of domestic hot water to the cheapes hours](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Generic-Optimizer-‐-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
+- [Optimizing the heating of the house ](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Heating-period-optimizer)
 
-Both use cases involve _control parameters_ which are created as Items. These define for example how many hours of heating will be needed or how many hours the water boiler needs to be ON. This documentation page shows an example user interface which let you to adjust the values of these Items.
+The controlling of the boiler involved creating an Item `BoilerHours` which defines how many hours the water boiler needs to be ON. This documentation page shows an example user interface which let you to adjust the value of this Item.
+
+While the HeatingPeriodOptimizer taking many aspects into account while optimizing the heating, it might be sometimes necessary to manually adjust the control points and force the heating ON or OFF for given times of the day.
+
+This wiki page shows how to create an openHAB Page shown in the screenshot below.
 
 ![image](https://github.com/user-attachments/assets/f030dba4-c32d-445e-8cfa-87d92702ef70)
 
