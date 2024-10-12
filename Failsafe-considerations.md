@@ -46,17 +46,17 @@ The following inline script action:
 
 ```Javascript
 // Load modules. Database connection parameters must be defined in config.js.
-Influx = require('openhab-spot-price-optimizer/influx.js');
-ControlPointCloner = require('openhab-spot-price-optimizer/control-point-cloner.js')
+var { Influx } = require('openhab-spot-price-optimizer/influx.js');
+var { ControlPointCloner } = require('openhab-spot-price-optimizer/control-point-cloner.js')
 
 // Create objects.
-influx = new Influx.Influx();
-cloner = new ControlPointCloner.ControlPointCloner();
+var influx = new Influx();
+var cloner = new ControlPointCloner();
 
 // Check if spot price is available for tomorrow 12:00
-start = time.toZDT('12:00').plusDays(1);
-stop = start.plusHours(1);
-prices = influx.getPoints('SpotPrice', start, stop);
+var start = time.toZDT('12:00').plusDays(1);
+var stop = start.plusHours(1);
+var prices = influx.getPoints('SpotPrice', start, stop);
 
 // Clone the control points if spot prices are missing
 if (prices.length < 1) {
@@ -65,8 +65,8 @@ if (prices.length < 1) {
   stop = start.plusDays(1);
   
   // BoilerControl: Read control points for today and clone for tomorrow.
-  pointsToday = influx.getPoints('BoilerControl', start, stop);
-  pointsTomorrow = cloner.getClonedControlPoints(pointsToday);
+  var pointsToday = influx.getPoints('BoilerControl', start, stop);
+  var pointsTomorrow = cloner.getClonedControlPoints(pointsToday);
   influx.writePoints('BoilerControl', pointsTomorrow);
   
   // HeatPumpCompressorControl: Read control points for today and clone for tomorrow.
