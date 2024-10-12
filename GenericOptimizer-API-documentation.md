@@ -61,20 +61,26 @@ Allows the cheapest individual slots, which does not have to be a consecutive pe
 
 ## Usage examples
 
-Allow 3.25 cheapest hours, which does not have to be a consecutive period, block all remaining. 
+The item `BoilerHours` contains value 3.25. Find cheapest slots, which do not have to be a consecutive, block all remaining. 
 ```javascript
+var item = items.getItem("BoilerHours");
+var hours = parseFloat(item.state);
 optimizer.allowInPieces(hours);
 optimizer.blockAllRemaining();
 ```
-
+Result:
 ![image](https://github.com/user-attachments/assets/63bc33e4-3fa6-411a-ba5e-9e200202d751)
-
 
 Allow 3.25 hours, between 00:00 and 06:00 tomorrow, which does not have to be a consecutive period.  
 ```javascript
-var hours = 3.25;
+var item = items.getItem("BoilerHours");
+var hours = parseFloat(item.state);
 var earliestStart = time.toZDT('00:00').plusDays(1);
-var lastestEnd = time.toZDT('06:00').plusDays(1);
+var latestEnd = time.toZDT('06:00').plusDays(1);
 optimizer.allowInPieces(hours, earliestStart, latestEnd);
+optimizer.blockAllRemaining();
 ```
+Result:
+![image](https://github.com/user-attachments/assets/30bc74e3-145c-4873-b439-6ede0e002c53)
+
 
