@@ -12,7 +12,6 @@
 ## Fetching spot prices & weather forecast
 ### [Fetch spot prices from Entso-E API](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Fetch-spot-prices-from-Entso%E2%80%90E-API)
 ### [Fetch weather forecast from FMI API](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Fetching-weather-forecast-from-Finnish-Meteorology-Insititute-(FMI)-API)
-### [Calculate the heating need](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Calculating-the-heating-need-based-on-a-weather-forecast)
 
 ## Usage examples
 ### [GenericOptimizer usage example: water boiler](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
