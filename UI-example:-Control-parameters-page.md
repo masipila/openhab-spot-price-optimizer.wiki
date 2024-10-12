@@ -2,14 +2,13 @@ The examples on other wiki pages include two use cases for `openhab-spot-price-o
 - [Optimizing the heating of domestic hot water to the cheapes hours](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Generic-Optimizer-‐-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
 - [Optimizing the heating of the house ](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Heating-period-optimizer)
 
-The controlling of the boiler involved creating an Item `BoilerHours` which defines how many hours the water boiler needs to be ON. This documentation page shows an example user interface which let you to adjust the value of this Item.
+The controlling of the boiler involved creating an Item `BoilerHours` which defines how many hours the water boiler needs to be ON.
 
 While the HeatingPeriodOptimizer taking many aspects into account while optimizing the heating, it might be sometimes necessary to manually adjust the control points and force the heating ON or OFF for given times of the day.
 
-This wiki page shows how to create an openHAB Page shown in the screenshot below.
+This wiki page shows how to create an openHAB Page shown in the screenshot below which allows to modify the value of the `BoilerHours` Item and to force the a heating hour ON or OFF.
 
 ![image](https://github.com/user-attachments/assets/f030dba4-c32d-445e-8cfa-87d92702ef70)
-
 
 # Create a new page
 - Go to settings and create a new layout page
