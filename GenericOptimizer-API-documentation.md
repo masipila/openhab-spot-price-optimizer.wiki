@@ -71,7 +71,7 @@ optimizer.blockAllRemaining();
 Result:
 ![image](https://github.com/user-attachments/assets/63bc33e4-3fa6-411a-ba5e-9e200202d751)
 
-Allow 3.25 hours, between 00:00 and 06:00 tomorrow, which does not have to be a consecutive period.  
+The item `BoilerHours` contains value 3.25. Find cheapest slots between 00:00 and 06:00 tomorrow, which do not have to be a consecutive period, block all remaining.
 ```javascript
 var item = items.getItem("BoilerHours");
 var hours = parseFloat(item.state);
