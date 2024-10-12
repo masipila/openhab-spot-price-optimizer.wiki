@@ -32,7 +32,7 @@ For the date and time pickers for heat pump compressor, we want to create
 - Which will contain a Column
 - And the Column will contain a Input card for selecting a datetime on the local timezone to update `HeatPumpCompressorForceOn` and `HeatPumpCompressorForceOff` Items
 
-![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/11bca8c9-0447-4666-bbe5-ef5eaff44821)
+![image](https://github.com/user-attachments/assets/78e0ec7a-94d5-45ce-86cd-cb524344bd99)
 
 ## Page configuration as code
 If you wish, you can copy-paste the code of the whole page as a code instead of configuring it with the Design editor.
@@ -60,6 +60,7 @@ blocks:
                         item: BoilerHours
                         max: 24
                         min: 0
+                        step: 0.25
                         title: Boiler hours
   - component: oh-block
     config:
@@ -74,13 +75,20 @@ blocks:
                 config: {}
                 slots:
                   default:
-                    - component: oh-stepper-card
+                    - component: oh-input-card
                       config:
-                        item: HeatingHours
-                        max: 24
-                        min: 0
-                        step: 0.25
-                        title: Heating hours
+                        type: datetime-local
+                        inputmode: text
+                        title: "Heat Pump Compressor: Force hour ON"
+                        footer: =items.HeatPumpCompressorForceOn.state
+                        name: HeatPumpCompressorForceOn
+                        sendButton: true
+                        clearButton: true
+                        item: HeatPumpCompressorForceOn
+  - component: oh-block
+    config: {}
+    slots:
+      default:
         - component: oh-grid-row
           config: {}
           slots:
@@ -89,28 +97,16 @@ blocks:
                 config: {}
                 slots:
                   default:
-                    - component: oh-stepper-card
+                    - component: oh-input-card
                       config:
-                        item: MidHeatingHours
-                        max: 3
-                        min: 0
-                        step: 0.25
-                        title: Mid heating hours
-        - component: oh-grid-row
-          config: {}
-          slots:
-            default:
-              - component: oh-grid-col
-                config: {}
-                slots:
-                  default:
-                    - component: oh-stepper-card
-                      config:
-                        item: HeatingPeaks
-                        max: 5
-                        min: 0
-                        step: 1
-                        title: Number of peaks to block
+                        type: datetime-local
+                        inputmode: text
+                        title: "Heat Pump Compressor: Force hour OFF"
+                        footer: =items.HeatPumpCompressorForceOff.state
+                        name: HeatPumpCompressorForceOff
+                        sendButton: true
+                        clearButton: true
+                        item: HeatPumpCompressorForceOff
 masonry: null
 grid: []
 canvas: []
