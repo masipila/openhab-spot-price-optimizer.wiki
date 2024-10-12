@@ -39,9 +39,9 @@ var stop = start.plusDays(1);
 prices = influx.getPoints('SpotPrice', start, stop);
 optimizer.setPrices(prices);
 
-// Read how many hours are needed from the BoilerHours item.
+// Read how many hours are needed from the BoilerHours item. Cast string to float.
 var item = items.getItem("BoilerHours");
-var hours = Math.round(item.state);
+var hours = parseFloat(item.state);
 
 // Optimize the control points and save them to the database.
 optimizer.allowPeriod(hours);
@@ -54,10 +54,6 @@ influx.writePoints('BoilerControl', points);
 
 Allows the cheapest individual slots, which does not have to be a consecutive period.
 
-Wrapper function for `optimizeInPieces`.
-
-Input parameter is taken as a number (instead of a `Duration`) so that it's easier to pass the value from an Item.
-
 ## Parameters
 * hours (float): Total duration to allow, in number of hours.
 * startConstraint (ZonedDateTime, optional): Earliest possible start time.
@@ -65,11 +61,14 @@ Input parameter is taken as a number (instead of a `Duration`) so that it's easi
 
 ## Usage examples
 
-Allow 3.25 cheapest hours, which does not have to be a consecutive period.  
+Allow 3.25 cheapest hours, which does not have to be a consecutive period, block all remaining. 
 ```javascript
-var hours = 3.25;
 optimizer.allowInPieces(hours);
+optimizer.blockAllRemaining();
 ```
+
+![image](https://github.com/user-attachments/assets/63bc33e4-3fa6-411a-ba5e-9e200202d751)
+
 
 Allow 3.25 hours, between 00:00 and 06:00 tomorrow, which does not have to be a consecutive period.  
 ```javascript
