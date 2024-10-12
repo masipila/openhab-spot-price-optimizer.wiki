@@ -98,3 +98,11 @@ masonry: null
 grid: []
 canvas: []
 ```
+
+
+# Creating an Item and Rule for manual fine tuning
+
+Create an Item called `HeatPumpCompressorForceOn` 
+
+![image](https://github.com/user-attachments/assets/79e81658-9165-457b-a97a-025a1fc773b6)
+
