@@ -1,6 +1,4 @@
-# GenericOptimizer class API documentation
-
-This document provides detailed information about the methods available in the `GenericOptimizer` class. The class provides functionality to optimize time slots by allowing or blocking specific durations based on cost (e.g., cheapest or most expensive time slots). 
+This documentation page provides detailed information about the optimization methods provided by the `GenericOptimizer` service. The class provides functionality to optimize time slots by allowing or blocking specific durations based on cost (e.g., cheapest or most expensive time slots). 
 
 **Note**: [See an excellent tutorial on how to use Time and Duration with openHAB](https://community.openhab.org/t/working-with-date-times-in-js-scripting-ecmascript-11/138563).
 
@@ -16,6 +14,7 @@ This document provides detailed information about the methods available in the `
 - [blockAllRemaining](#blockallremaining)
 - [optimizeInPieces](#optimizeinpieces)
 - [optimizePeriod](#optimizeperiod)
+- [Chaining the methods](#Chaining the methods)
 
 ---
 
@@ -255,3 +254,27 @@ optimizer.allowAllRemaining();
 ```
 Result:
 ![image](https://github.com/user-attachments/assets/db57be4e-8297-40f5-bbb3-05922386196f)
+
+# Chaining the methods
+The different optimization methods can be chained. The example below allows the cheapest 2h consecutive period between 00:00-08:00, between 08:00-16:00 and 16:00 - 00:00, and finally blocks all remaining.
+
+```javascript
+var hours = 2;
+
+var earliestStart = time.toZDT('00:00').plusDays(1);
+var latestEnd = time.toZDT('08:00').plusDays(1);
+optimizer.allowPeriod(hours, earliestStart, latestEnd);
+
+earliestStart = time.toZDT('08:00').plusDays(1);
+latestEnd = time.toZDT('16:00').plusDays(1);
+optimizer.allowPeriod(hours, earliestStart, latestEnd);
+
+earliestStart = time.toZDT('16:00').plusDays(1);
+latestEnd = time.toZDT('00:00').plusDays(2);
+optimizer.allowPeriod(hours, earliestStart, latestEnd);
+
+optimizer.blockAllRemaining();
+```
+Result:
+![image](https://github.com/user-attachments/assets/82200502-48d1-4f69-9d20-333c490fbd21)
+
