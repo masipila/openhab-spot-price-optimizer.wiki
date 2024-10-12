@@ -14,7 +14,7 @@ This documentation page provides detailed information about the optimization met
 - [blockAllRemaining](#blockallremaining)
 - [optimizeInPieces](#optimizeinpieces)
 - [optimizePeriod](#optimizeperiod)
-- [Chaining the methods](#Chaining the methods)
+- [Chaining the methods](#chaining-the-methods)
 
 ---
 
