@@ -15,6 +15,7 @@ This documentation page provides detailed information about the optimization met
 - [optimizeInPieces](#optimizeinpieces)
 - [optimizePeriod](#optimizeperiod)
 - [Chaining the methods](#chaining-the-methods)
+- [Support the development](#support-the-development)
 
 ---
 
