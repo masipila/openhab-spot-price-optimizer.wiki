@@ -61,7 +61,7 @@ Allows the cheapest individual slots, which does not have to be a consecutive pe
 
 ### Usage example without start and end constraints
 
-The item `BoilerHours` contains value 3.25. Find cheapest slots from the entire optimization window, which do not have to be a consecutive, block all remaining. 
+The item `BoilerHours` contains value 3.25. Find cheapest slots from the entire optimization window, which do not have to be consecutive, block all remaining. 
 ```javascript
 var item = items.getItem("BoilerHours");
 var hours = parseFloat(item.state);
@@ -152,3 +152,106 @@ optimizer.blockAllRemaining();
 ```
 Result:
 ![image](https://github.com/user-attachments/assets/3337fe4c-4b3c-4a9f-96d4-c776661e5ca0)
+
+# blockInPieces
+
+Blocks the most expensive individual slots, which does not have to be a consecutive period.
+
+### Parameters
+* hours (float): Total duration to block, in number of hours.
+* startConstraint (ZonedDateTime, optional): Earliest possible start time.
+* endConstraint (ZonedDateTime, optional): Latest possible end time.
+
+### Usage example without start and end constraints
+
+The item `BoilerHours` contains value 3.25. Find most expensive slots from the entire optimization window, which does not have to be a consecutive period, allow all remaining. 
+```javascript
+var item = items.getItem("BoilerHours");
+var hours = parseFloat(item.state);
+optimizer.blockInPieces(hours);
+optimizer.allowAllRemaining();
+```
+Result:
+![image](https://github.com/user-attachments/assets/5d069170-2885-4e62-b9cf-1b0eee4fe914)
+
+### Usage example with start and end constraints
+The item `BoilerHours` contains value 4.25. Find most expensive slots between 00:00 and 06:00 tomorrow, which does not have to be a consecutive period, allow all remaining.
+```javascript
+var item = items.getItem("BoilerHours");
+var hours = parseFloat(item.state);
+var earliestStart = time.toZDT('00:00').plusDays(1);
+var latestEnd = time.toZDT('06:00').plusDays(1);
+optimizer.blockInPieces(hours, earliestStart, latestEnd);
+optimizer.allowAllRemaining();
+```
+Result:
+![image](https://github.com/user-attachments/assets/c5730b61-0d11-4e8e-8149-68d08fa5d120)
+
+# blockPeriod
+
+Blocks the most expensive consecutive period.
+
+### Parameters
+* hours (float): Total duration to block, in number of hours.
+* startConstraint (ZonedDateTime, optional): Earliest possible start time.
+* endConstraint (ZonedDateTime, optional): Latest possible end time.
+
+### Usage example without start and end constraints
+
+The item `BoilerHours` contains value 3.25. Find most expensive consecutive period from the entire optimization window, allow all remaining. 
+```javascript
+var item = items.getItem("BoilerHours");
+var hours = parseFloat(item.state);
+optimizer.blockPeriod(hours);
+optimizer.allowAllRemaining();
+```
+Result:
+![image](https://github.com/user-attachments/assets/62bddc45-47d6-4479-8baa-fe14293003a9)
+
+### Usage example with start and end constraints
+The item `BoilerHours` contains value 3.25. Find most expensive consecutive period between 00:00 and 06:00 tomorrow, allow all remaining.
+```javascript
+var item = items.getItem("BoilerHours");
+var hours = parseFloat(item.state);
+var earliestStart = time.toZDT('00:00').plusDays(1);
+var latestEnd = time.toZDT('06:00').plusDays(1);
+optimizer.blockPeriod(hours, earliestStart, latestEnd);
+optimizer.allowAllRemaining();
+```
+Result:
+![image](https://github.com/user-attachments/assets/46f06865-4cb5-41ad-94e8-79b26563c7c8)
+
+# blockIndividualHours
+
+Blocks the most expensive slots in chunks of one consecutive hour.
+
+### Parameters
+* hours (float): Total duration to block, in number of hours.
+* startConstraint (ZonedDateTime, optional): Earliest possible start time.
+* endConstraint (ZonedDateTime, optional): Latest possible end time.
+
+### Usage example without start and end constraints
+
+The item `BoilerHours` contains value 3.25. The first slot will be 1.25h, two others will be 1h each. Allow all remaining. 
+```javascript
+var item = items.getItem("BoilerHours");
+var hours = parseFloat(item.state);
+optimizer.blockIndividualHours(hours);
+optimizer.allowAllRemaining();
+```
+Result:
+![image](https://github.com/user-attachments/assets/cd7f063a-e20d-4934-affe-af410a66314b)
+
+### Usage example with start and end constraints
+The item `BoilerHours` contains value 3.25. Find most expensive hours between 00:00 and 06:00 tomorrow. The first slot will be 1.25h, two others will be 1h each. Allow all remaining. 
+
+```javascript
+var item = items.getItem("BoilerHours");
+var hours = parseFloat(item.state);
+var earliestStart = time.toZDT('00:00').plusDays(1);
+var latestEnd = time.toZDT('06:00').plusDays(1);
+optimizer.blockIndividualHours(hours, earliestStart, latestEnd);
+optimizer.allowAllRemaining();
+```
+Result:
+![image](https://github.com/user-attachments/assets/db57be4e-8297-40f5-bbb3-05922386196f)
