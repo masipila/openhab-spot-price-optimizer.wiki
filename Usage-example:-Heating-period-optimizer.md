@@ -68,6 +68,13 @@ The algorithm has a couple of more configuration parameters:
 * Threshold for short gaps: I use 1 hour as this threshold. If there is a heating gap which is 1 hour or shorter, the heating periods around this gap will be merged.
 * For both shifts (avoid short heating, avoid short break), there is a configurable price limit which prevents the merging from happening if the price difference is higher than the limit. The purpose of this limit is to prevent merging happening if there is for example a 1h break in the heating for the highest price peak of the day.
 
+# Create an item 'HeatPumpCompressorControl'
+* The yellow bars in the example above are the _control points_ for when the heat pump compressor should be on. These control points are calculated by the script below and stored to the Influx database as `HeatPumpCompressorControl`. So let's create an Item with this name so that we can display this in the Chart.
+* The type of this Item must be Number.
+* [See an example of control point visualization chart that renders control points with spot prices](https://github.com/masipila/openhab-spot-price-optimizer/wiki/UI-example:-Chart-with-spot-prices,-temperature-and-control-points)
+
+![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/e178a888-bd5c-42f2-845c-db5503ec87ee)
+
 # Rule script for using the Heating Period Optimizer
 * Go to edit the previously created `FetchSpotPrices` Rule and add a new Action as illustrated in the picture below.
 
