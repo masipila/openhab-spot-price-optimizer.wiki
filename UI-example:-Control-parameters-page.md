@@ -1,5 +1,5 @@
 The examples on other wiki pages include two use cases for `openhab-spot-price-optimizer`:
-- [Optimizing the heating of domestic hot water to the cheapes hours](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Generic-Optimizer-‐-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
+- [Optimizing the heating of domestic hot water to the cheapest hours](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Generic-Optimizer-‐-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
 - [Optimizing the heating of the house ](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Heating-period-optimizer)
 
 The controlling of the boiler involved creating an Item `BoilerHours` which defines how many hours the water boiler needs to be ON.
