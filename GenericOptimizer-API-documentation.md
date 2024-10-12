@@ -278,7 +278,7 @@ optimizer.blockAllRemaining();
 Result:
 ![image](https://github.com/user-attachments/assets/82200502-48d1-4f69-9d20-333c490fbd21)
 
-This is actually how the [HeatingPeriodOptimize](./Usage-example:-Heating-period-optimizer) works.
+This is actually how the [HeatingPeriodOptimizer](./Usage-example:-Heating-period-optimizer) works.
 - It divides the day into N periods (we used 3x8h in this example)
 - It calculates the heating need for each period based on the period-specific weather forecast
 - It divides the heating need into flexible and non-flexible parts
@@ -286,3 +286,12 @@ This is actually how the [HeatingPeriodOptimize](./Usage-example:-Heating-period
 - After all non-flexible heating needs have been allocated, it uses the `allowInPieces` method to allocate all flexible heating needs without start and end constraints
 - And finally it blocks all remaining slot.
 - (Additionally it has the mechanisms to avoid too short heating periods / merging two heating periods if there is too short gap between heating periods, but these are explained on the HeatingPeriodOptimizer page)
+
+# Support the development
+In addition to being home automation enthusiast, I'm also semi-professional athlete targeting the 2026 Winter Olympics in mixed doubles curling. If you like the Spot Price Optimizer and want to support our journey towards Milano-Cortina, you can do that by donating a sum of your choice to our curling club's bank account. 
+* Kisakallio Curling Club ry (VAT ID FI30644384)
+* IBAN: FI94 5280 0020 0319 02
+* BIC: OKOYFIHH
+* Message: openhab optimizer
+
+If you want to follow our Olympic run, you can [follow me on Instagram](https://www.instagram.com/sipila.markus/)
