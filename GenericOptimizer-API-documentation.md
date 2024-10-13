@@ -4,6 +4,7 @@ This documentation page provides detailed information about the optimization met
 
 # Table of Contents
 
+- [Complete example](#complete-example)
 - [allowInPieces](#allowinpieces)
 - [allowPeriod](#allowperiod)
 - [allowIndividualHours](#allowindividualhours)
