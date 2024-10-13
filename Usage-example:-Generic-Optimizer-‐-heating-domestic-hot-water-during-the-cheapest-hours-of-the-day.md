@@ -77,16 +77,8 @@ var points = optimizer.getControlPoints();
 influx.writePoints('BoilerControl', points);
 ```
 
-# Optimization algorithms provided by GenericOptimizer
-The `GenericOptimizer` optimizing class provides has the following methods
-
-* `allowIndividualHours(N)`: Finds N cheapest hours and allows them.
-* `allowPeriod(N)`: Finds the cheapest consequtive N hour period and allows it.
-* `blockIndividualHours(N)`: Finds N most expensive hours and blocks them.
-* `blockPeriod(N)`: Finds the most expensive consequtive N hour period and blocks it.
-* `allowAllRemaining()`: Allows all remaining hours from the spot prices which have not been allowed or blocked yet.
-* `blockAllRemaining()`: Blocks all remaining hours from the spot prices which have not been allowed or blocked yet.
-* Note how the script above combines `allowIndividualHours` and `blockAllRemaining`. All hours must have a control value so the remaining hours need to be blocked after the cheapest ones have been allowed.
+# List of all optimization algorithms provided by GenericOptimizer
+[The `GenericOptimizer` optimizing class provides several optimization methods, which are documented with usage examples on a separate wiki page.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/GenericOptimizer-API-documentation)
 
 ## Invoke this Rule also after the spot prices have been fetched
 - The rule was defined to be run every time after the item `BoilerHours` changes. But what if this value is kept unchanged day after a day?
