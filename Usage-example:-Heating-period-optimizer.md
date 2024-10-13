@@ -86,7 +86,7 @@ The algorithm has a couple of more configuration parameters:
 This Rule does not need any helper Items. Of course nothing stops you from creating Items for the configuration parameters, but that is left as an exercise to you.
 
 ```Javascript
-// Load modules.
+// Load modules. Database connection parameters must be defined in config.js.
 var { Influx }                 = require('openhab-spot-price-optimizer/influx.js');
 var { GenericOptimizer }       = require('openhab-spot-price-optimizer/generic-optimizer.js');
 var { HeatingCalculator }      = require('openhab-spot-price-optimizer/heating-calculator.js');
@@ -140,7 +140,7 @@ influx.writePoints(parameters.controlItem, points);
 
 ## Inline script action for the rule
 ```Javascript
-// Load modules.
+// Load modules. Database connection parameters must be defined in config.js.
 var { Influx } = require('openhab-spot-price-optimizer/influx.js');
 
 // Create services.
