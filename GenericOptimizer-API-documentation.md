@@ -1,4 +1,4 @@
-This documentation page provides detailed information about the optimization methods provided by the `GenericOptimizer` service. The class provides functionality to optimize time slots by allowing or blocking specific durations based on cost (e.g., cheapest or most expensive time slots). 
+This documentation page provides detailed information about the optimization methods provided by the `GenericOptimizer` service class. The class provides functionality to optimize time slots by allowing or blocking specific durations based on cost (e.g., cheapest or most expensive time slots). 
 
 **Note**: [See an excellent tutorial on how to use Time and Duration with openHAB](https://community.openhab.org/t/working-with-date-times-in-js-scripting-ecmascript-11/138563).
 
@@ -13,15 +13,13 @@ This documentation page provides detailed information about the optimization met
 - [blockIndividualHours](#blockindividualhours)
 - [allowAllRemaining](#allowallremaining)
 - [blockAllRemaining](#blockallremaining)
-- [optimizeInPieces](#optimizeinpieces)
-- [optimizePeriod](#optimizeperiod)
 - [Chaining the methods](#chaining-the-methods)
 - [Support the development](#support-the-development)
 
 ---
 
 # Complete example
-All usage example below assume that you have created the GenericOptimizer service and you have passed the prices for it like in the full example below.
+All usage examples below assume that you have created the GenericOptimizer service and you have passed the prices for it like in the full example below.
 
 ```Javascript
 // Load modules. Database connection parameters must be defined in config.js.
@@ -256,6 +254,28 @@ optimizer.allowAllRemaining();
 ```
 Result:
 ![image](https://github.com/user-attachments/assets/db57be4e-8297-40f5-bbb3-05922386196f)
+
+# allowAllRemaining
+
+Allows all remaining slots that do not have a control value (1 or 0) yet.
+
+### Parameters
+* startConstraint (ZonedDateTime, optional): Earliest possible start time.
+* endConstraint (ZonedDateTime, optional): Latest possible end time.
+
+### Usage example
+See all of the block examples above, they all call allowAllRemaining at the end.
+
+# blockAllRemaining
+
+Blocks all remaining slots that do not have a control value (1 or 0) yet.
+
+### Parameters
+* startConstraint (ZonedDateTime, optional): Earliest possible start time.
+* endConstraint (ZonedDateTime, optional): Latest possible end time.
+
+### Usage example
+See all of the allow examples above, they all call blockAllRemaining at the end.
 
 # Chaining the methods
 The different optimization methods can be chained. The example below allows the cheapest 2h consecutive period between 00:00-08:00, between 08:00-16:00 and 16:00 - 00:00, and finally blocks all remaining.
