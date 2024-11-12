@@ -216,3 +216,10 @@ If you want to analyze the algorithm behavior deeper, the second step after log 
 [Discussion about this algorithm is more than welcome on this thread at the openHAB community forum.](https://community.openhab.org/t/spot-price-optimizer-advanced-algorhitms-to-optimize-heating-charging-of-electric-vehicles-or-water-boilers/159539)
 
 However, I would appreciate if you would show some effort before asking questions like "why is this heating on during this expensive hour" by analyzing the logs before asking the question. It is possible that the algorithm has bugs, but the code is well isolated and there is covered by 134 automated test cases at the time this wiki page is written.
+
+# Support the development
+In addition to being home automation enthusiast, I'm also semi-professional athlete targeting the 2026 Winter Olympics in mixed doubles curling. If you like the Spot Price Optimizer and want to support our journey towards Milano-Cortina, you can do that by donating a sum of your choice to our curling club's bank account. Fundraising in Finland requires a permit, our permit number is RA/2024/1837.
+* Kisakallio Curling Club ry (VAT ID FI30644384)
+* IBAN: FI94 5280 0020 0319 02
+* BIC: OKOYFIHH
+* Message: openhab optimizer
