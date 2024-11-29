@@ -5,6 +5,10 @@
 ### [System requirements and pre-requisites](./System-requirements-and-pre%E2%80%90requisites)
 ### [Installation instructions](./Installation-instructions)
 
+## Fetching price data
+### [3.x - Using Spot Price Optimizer](./3.x---Usage-example:-Fetch-spot-prices-from-Entso%E2%80%90E-API)
+### [4.x - Using the Entso-E Binding](./4.x-‐-Electricity-prices-with-openHAB-Bindings)
+
 ## **Hardware examples**
 ### [Controlling a water boiler](./Controlling-a-water-boiler-using-a-contactor-and-relay-via-openHAB-GPIO-Binding)
 ### [Controlling a ground source heat pump](./Controlling-a-Nibe-F1226-ground-source-heat-pump-using-a-relay-via-openHAB-GPIO-Binding)
