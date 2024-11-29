@@ -1,3 +1,10 @@
+# Important notice about the fundamental difference between versions 3.x and 4.x
+Versions 3.x and 4.x have a fundamental difference which must be understood.
+* Version 3.x has a capability to fetch weather forecast from the (FMI) Finnish Meteorology Institute's API and to fetch spot prices from Entso-E API. The reason for this is that when the solution was originally developed, openHAB did not support persisting timeseries data with future timestamps. So version 3.x bypasses the openHAB persistence layer completely and interacts directly with the HTTP API provided by InfluxDB.
+* Version 4.x has dropped these capabilities and is expecting that you have persisted the weather forecast and spot prices with your favorite Bindings. The only requirement for these bindings is that they must persist the data as a proper `forecast` timeseries.
+  * [FMI Weather Binding](https://www.openhab.org/addons/bindings/fmiweather/) is known to work with this solution and provides data for Scandinavia but as mentioned, any weather forecast binding which persists the data as a proper `forecast` timeseries will work.
+  * [Entso-E Binding](https://next.openhab.org/addons/bindings/entsoe/) included in the upcoming openHAB 4.3.0 is known to work with this solution but as mentioned, any binding which persists the price data as a proper `forecast` timeseries will work.
+
 # Installation instructions for new installs
 * [Ensure that all pre-requisites have been met.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/System-requirements-and-pre%E2%80%90requisites)
 * The `openhab-spot-price-optimizer` is written in Javascript and published as a `npm` package.
