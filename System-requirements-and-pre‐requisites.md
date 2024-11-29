@@ -30,8 +30,8 @@ System requirements vary between versions 3.x and 4.x of this solution.
   * InfluxDB must be configured as the default persistence service in openHAB settings.
   * Note: It is recommended to run the InfluxDB on some other server than a Raspberry Pi because the write operations might eventually wear the SD card until it corrupts.
 * JSScripting add-on must be enabled. openHAB 4.x ships with JSScripting enabled by default so you don't need to install this separately.
-* You have installed and configured an openHAB Binding which stores the electricity prices and have confirmed that the price data is available.
-* If you're planning to optimize the heating of your house, you need to have installed and configured an openHAB Binding which stores the weather forecast data and have confirmed that the foreacast data is available.
+* [You have installed and configured an openHAB Binding which stores the electricity prices and have confirmed that the price data is available in your database.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/4.x-%E2%80%90-Electricity-prices-with-openHAB-Bindings)
+* [If you're planning to optimize the heating of your house, you need to have installed and configured an openHAB Binding which stores the weather forecast data and have confirmed that the foreacast data is available in your database.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/4.x-%E2%80%90-Weather-forecast-with-openHAB-Bindings)
 
 # Entso-E API token and bidding zone
 The spot prices are read from the Entso-E Transparency Platform API.
