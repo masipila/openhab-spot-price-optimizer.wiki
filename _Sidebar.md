@@ -23,9 +23,6 @@
 ### [Heating Period Optimizer usage example: optimizing the heating of a house](./Usage-example:-Heating-period-optimizer)
 ### [GenericOptimizer: full API documentation with examples](./GenericOptimizer-API-documentation)
 
-## Usage examples for legacy algorithms (deprecated)
-### [PeakPeriodOptimizer usage example: heating a house (deprecated)](./Usage-example:-PeakPeriodOptimizer-%E2%80%90-Optimizing-heating-of-the-house)
-
 ## UI examples
 ### [Chart spot prices, temperature and control points](./UI-example:-Chart-with-spot-prices,-temperature-and-control-points)
 ### [Control parameters page](./UI-example:-Control-parameters-page)
