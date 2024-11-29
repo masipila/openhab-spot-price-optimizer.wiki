@@ -35,7 +35,7 @@ System requirements vary between versions 3.x and 4.x of this solution.
 
 # Entso-E API token and bidding zone
 The spot prices are read from the Entso-E Transparency Platform API.
-* [Request a free personal API token from Entso-E service desk](https://transparency.entsoe.eu/content/static_content/Static%20content/web%20api/Guide.html#_authentication_and_authorisation).
+* [Request a free personal API token from Entso-E service desk](https://transparencyplatform.zendesk.com/hc/en-us/articles/12845911031188-How-to-get-security-token).
 * For users of version 3.x: [Identify the _bidding zone_ code for the area you live in](https://eepublicdownloads.entsoe.eu/clean-documents/EDI/Library/Market_Areas_v2.1.pdf). For example Finland's bidding zone is `10YFI-1--------U`.
 * For users of version 4.x: The bidding zone can be selected from openHAB user interface so you don't need to check it from the PDF file linked above.
 
