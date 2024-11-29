@@ -1,6 +1,6 @@
 This page gives an example how to use the `GenericOptimizer` class of the `openhab-spot-price-optimizer` module.
 
-As the name suggests, the `GenericOptimizer` algorithms are generic and can be used for many different use cases. This page shows how to find cheapest hours of the day to heat the domestic hot water [with a water boiler that can be controlled with openHAB](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-water-boiler-using-a-contactor-and-relay-via-openHAB-GPIO-Binding).
+As the name suggests, the `GenericOptimizer` algorithms are generic and can be used for many different use cases such as charging electric vehicles. This page shows how to find cheapest hours of the day to heat the domestic hot water [with a water boiler that can be controlled with openHAB](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-water-boiler-using-a-contactor-and-relay-via-openHAB-GPIO-Binding). [Further examples can be found on separate documentation page.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/GenericOptimizer-API-documentation)
 
 **WARNING:** Do not try to optimize the heating of domestic hot water too agressively.
 * The boiler should always have enough hours to reach the thermostate max temperature.
@@ -11,8 +11,9 @@ As the name suggests, the `GenericOptimizer` algorithms are generic and can be u
 * The boiler can be controlled with an openHAB Item.
   * The rest of this tutorial assumes you can control your boiler with an item called ```BoilerPower```.
   * [See example how to control boiler via openHAB](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-water-boiler-using-a-contactor-and-relay-via-openHAB-GPIO-Binding)
-* Fetching of spot prices is working
-  * [See example of how to fetch spot prices from Entso-E API](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Fetch-spot-prices-from-Entso%E2%80%90E-API)
+* Spot prices are available in your database
+  * [Version 3.x: See how to fetch spot prices from Entso-E API](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Usage-example:-Fetch-spot-prices-from-Entso%E2%80%90E-API)
+  * [Version 4.x: See how to use the Entso-E Binding](https://github.com/masipila/openhab-spot-price-optimizer/wiki/4.x-%E2%80%90-Electricity-prices-with-openHAB-Bindings)
  
 # Create two new Items
 
@@ -39,7 +40,8 @@ As the name suggests, the `GenericOptimizer` algorithms are generic and can be u
 
 ![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/54faa316-2981-4112-b7bf-9f1a3a91e4d5)
 
-## Inline script action for the rule
+## Version 3.x: Inline script action for the rule
+**Important** This script works only on version 3.x of openHAB Spot Price Optimizer**
 * The following rule first reads the SpotPrice values from midnight to midnight
 * It then reads how many hours the boiler needs to be ON from the `BoilerHours` item
 * It then finds the cheapest consecutive period for this many hours.
@@ -77,6 +79,43 @@ var points = optimizer.getControlPoints();
 influx.writePoints('BoilerControl', points);
 ```
 
+## Version 4.x: Inline script action for the rule
+**Important** This script works only on version 4.x of openHAB Spot Price Optimizer**
+* The optimization window is defined to be tomorrow (from midnight to midnight)
+* It reads how many hours the boiler needs to be ON from the `BoilerHours` item
+* It then reads the `SpotPrice` prices from openHAB persistence service for the defined optimization window.
+* It then uses `GenericOptimizer` service to find the cheapest consecutive period for this many hours.
+* And then blocks all remaining hours.
+* Finally, the control points will be saved to `BoilerControl` item in openHAB persistence service.
+
+```Javascript
+// Load module and create service.
+var { GenericOptimizer } = require('openhab-spot-price-optimizer/generic-optimizer.js');
+var optimizer = new GenericOptimizer();
+
+// Define price item and control item here.
+var priceItem = items.getItem('SpotPrice');
+var controlItem = items.getItem('BoilerControl'); 
+
+// Define the optimization window here, this example optimizes tomorrow.
+var start = time.toZDT('00:00').plusDays(1);
+var end = start.plusDays(1);
+
+// Read how many hours are needed from the BoilerHours item.
+var item = items.getItem("BoilerHours");
+var hours = parseFloat(item.state);
+
+// Read spot prices from the database and pass them to the optimizer.
+var prices = priceItem.persistence.getAllStatesBetween(start, end);
+optimizer.setPrices(prices);
+
+// Optimize the control points and save them to the database.
+optimizer.allowPeriod(hours);
+optimizer.blockAllRemaining();
+var timeseries = optimizer.getControlPoints();
+controlItem.persistence.persist(timeseries);
+```
+
 # List of all optimization algorithms provided by GenericOptimizer
 [The `GenericOptimizer` optimizing class provides several optimization methods, which are documented with usage examples on a separate wiki page.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/GenericOptimizer-API-documentation)
 
@@ -93,7 +132,7 @@ influx.writePoints('BoilerControl', points);
 
 ![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/662c6716-6189-451c-971e-2fa081a87136)
 
-## Inline script action for the rule
+## Version 3.x: Inline script action for the rule
 ```Javascript
 // Load modules. Database connection parameters must be defined in config.js.
 var { Influx } = require('openhab-spot-price-optimizer/influx.js');
@@ -119,7 +158,7 @@ else {
 }
 ```
 
-# Script for deleting control points
+# 3.x: Script for deleting control points
 When developing your solution and experimenting, you might want to delete points from your Influx database. The script below can be used for that.
 
 ```Javascript
