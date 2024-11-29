@@ -13,9 +13,8 @@
 ### [Controlling a water boiler](./Controlling-a-water-boiler-using-a-contactor-and-relay-via-openHAB-GPIO-Binding)
 ### [Controlling a ground source heat pump](./Controlling-a-Nibe-F1226-ground-source-heat-pump-using-a-relay-via-openHAB-GPIO-Binding)
 
-## Fetching spot prices & weather forecast
-### [Fetch spot prices from Entso-E API](./Usage-example:-Fetch-spot-prices-from-Entso%E2%80%90E-API)
-### [Fetch weather forecast from FMI API](./Usage-example:-Fetching-weather-forecast-from-Finnish-Meteorology-Insititute-(FMI)-API)
+## Fetching weather forecast
+### [Fetch weather forecast from FMI API](./3.x-‐-Fetching-weather-forecast-from-Finnish-Meteorology-Insititute-(FMI)-API)
 
 ## Usage examples
 ### [GenericOptimizer usage example: water boiler](./Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
