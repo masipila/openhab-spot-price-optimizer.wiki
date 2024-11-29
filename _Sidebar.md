@@ -6,7 +6,7 @@
 ### [Installation instructions](./Installation-instructions)
 
 ## Fetching price data
-### [3.x - Using Spot Price Optimizer](./3.x---Usage-example:-Fetch-spot-prices-from-Entso%E2%80%90E-API)
+### [3.x - Using Spot Price Optimizer](./3.x-‐-Usage-example:-Fetch-spot-prices-from-Entso‐E-API)
 ### [4.x - Using the Entso-E Binding](./4.x-‐-Electricity-prices-with-openHAB-Bindings)
 
 ## **Hardware examples**
