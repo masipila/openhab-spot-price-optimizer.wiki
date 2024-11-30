@@ -21,8 +21,7 @@ The following instructions will install version 4.x of openHAB Spot Price Optimi
 # Update instructions from 2.x or 3.x to 4.x
 * Go to the command line of your openHAB server and navigate to your openHAB `automation/js/node_modules/openhab-spot-price-optimizer` directory.
    * If you are using openHABian operating system image, this is `/etc/openhab/automation/js/node_modules/openhab-spot-price-optimizer`
-* Take a backup of your `config.js` configuration file and save it outside of `/etc/openhab/automation/js`, for example your home directory.
-  * You won't need this file with 4.x anymore but it's good to have it available if you need to return to previous version.
+* Take a backup of your `config.js` configuration file and save it outside of `/etc/openhab/automation/js`, for example your home directory. You won't need this file with 4.x anymore but it's good to have it available if you need to return to previous version.
 * Go to `automation/js` directory
 * If you are upgrading from version 2.0.x to version 3:
     * Update the module to version 3 with command `npm install openhab-spot-price-optimizer@3`
