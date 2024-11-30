@@ -44,7 +44,7 @@ slots:
               name: Avg
               type: average
         name: Spot Price
-        step: middle
+        step: end
         type: line
         xAxisIndex: 0
         yAxisIndex: 0
@@ -118,9 +118,10 @@ Notes about the chart configuration:
   - Y1 is the right Y-axis (°C) with automatic scale. The FMIForecastTemperature time series uses this Y-axis.
   - Y2 is an invisible Y-axis. This has a fixed scale from 0-5. The control point time series use this Y-axis.
 - SpotPrices time series
-  - This time series uses a `middle step` line chart with a 40% transparent area.
+  - This time series uses a `end step` line chart with a 40% transparent area.
   - The daily average price is shown as a `markLine`. The mark line label is adjusted -150 to the left so that it does not collide with the right Y-axis.
   - These Apache ECharts properties are not editable in the openHAB designer UI, but they can be applied by editing the time series YAML code.
+  - Note that when the resolution of the price data is 60 minutes, the last point of the day will be at 23:00, not 24:00 because 00:00 belongs to the next day.
 - FMIForecastTemperature time series
   - This is a normal line chart
   - The daily average temperature is displayed as a `markLine`. The mark line label is adjusted -75 to the left so that it does not collide with the right Y-axis or the daily spot price average label.
