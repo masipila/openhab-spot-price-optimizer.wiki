@@ -5,6 +5,10 @@
 ### [System requirements and pre-requisites](./System-requirements-and-pre%E2%80%90requisites)
 ### [Installation instructions](./Installation-instructions)
 
+## **Hardware examples**
+### [Controlling a water boiler](./Controlling-a-water-boiler-using-a-contactor-and-relay-via-openHAB-GPIO-Binding)
+### [Controlling a ground source heat pump](./Controlling-a-Nibe-F1226-ground-source-heat-pump-using-a-relay-via-openHAB-GPIO-Binding)
+
 ## Fetching price data
 ### [3.x - Using Spot Price Optimizer](./3.x-‐-Usage-example:-Fetch-spot-prices-from-Entso‐E-API)
 ### [4.x - Using the Entso-E Binding](./4.x-‐-Electricity-prices-with-openHAB-Bindings)
@@ -12,10 +16,6 @@
 ## Fetching weather forecast
 ### [3.x - Using Spot Price Optimizer](./3.x-‐-Fetching-weather-forecast-from-Finnish-Meteorology-Insititute-(FMI)-API)
 ### [4.x - Using the FMI Weather Binding](./4.x-‐-Weather-forecast-with-openHAB-Bindings)
-
-## **Hardware examples**
-### [Controlling a water boiler](./Controlling-a-water-boiler-using-a-contactor-and-relay-via-openHAB-GPIO-Binding)
-### [Controlling a ground source heat pump](./Controlling-a-Nibe-F1226-ground-source-heat-pump-using-a-relay-via-openHAB-GPIO-Binding)
 
 ## 3.x Usage examples
 ### [3.x GenericOptimizer usage example: water boiler](./3.x---Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
