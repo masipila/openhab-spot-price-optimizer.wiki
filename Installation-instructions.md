@@ -4,9 +4,10 @@ Versions 3.x and 4.x of openHAB Spot Price Optimizer have a fundamental differen
 * openHAB version 4.2 introduced support to persist timeseries with future timestamps which allows openHAB Bindings to store forecasts as a proper timeseries. Thanks to this great improvement, version 4.x of openHAB Spot Price Optimizer can now focus solely on optimization algorithms and leave the fetching of spot prices and weather forecasts to Bindings which are dedicated just for that purpose. You can use your favorite Binding as long as they persist the weather forecast and spot price data as a proper `forecast` timeseries.
   * [FMI Weather Binding](https://www.openhab.org/addons/bindings/fmiweather/) is known to work with this solution and provides data for Scandinavia but as mentioned, any weather forecast binding which persists the data as a proper `forecast` timeseries will work.
   * [Entso-E Binding](https://next.openhab.org/addons/bindings/entsoe/) included in the upcoming openHAB 4.3.0 is known to work with this solution but as mentioned, any binding which persists the price data as a proper `forecast` timeseries will work.
+* openHAB Spot Price Optimizer 3.x is considered deprecated and will be supported with bugfixes until 31.7.2025. All new features will only go to version 4.x of openHAB Spot Price Optimizer.
 
 # Installation instructions for completely new installs 
-The following instructions will install version 4.x of openHAB Spot Price Optimizer. You can install version 3.x if you prefer to do so but be aware that it is considered deprecated. This means in practice that I will support 3.x with bugfixes until openHAB 4.4.0 or openHAB 5.0.0 is released (whichever comes first) but all new features will only go to version 4.x of openHAB Spot Price Optimizer.  
+The following instructions will install version 4.x of openHAB Spot Price Optimizer. You can install version 3.x if you prefer to do so but be aware that it is considered deprecated.
 
 * [Ensure that all pre-requisites have been met.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/System-requirements-and-pre%E2%80%90requisites)
 * The `openhab-spot-price-optimizer` is written in Javascript and published as a `npm` package.
@@ -40,10 +41,102 @@ The following instructions will install version 4.x of openHAB Spot Price Optimi
 
 # Instructions when upgrading to version 4.x
 As mentioned above, version 4.x has fundamental changes compared to the previous versions. Here is the overview of the changes that you need to perform after you have installed the new npm package.
+* Pause all your controller Rules
 * Install and configure Entso-E binding (or any other Binding that provides price data) and verify it is working properly
 * Install and configure FMI Weather binding (or any other Binding that provides weather data) and verify it is working properly
 * Disable or remove the FetchSpotPrices Rule
 * Disable or remove the FetchWeatherForecast Rule
+* Set the persistence strategy to `forecast` for all your control point items
 * Modify all your optimization Rules
 * Modify all your controller Rules
 
+## Pause all your controller Rules
+* You have one or more *controller rules* which are running every 15 minutes / every hour and which toggle your devices ON or OFF
+* Pause all these rules so that they are not getting triggered in the middle of your update process.
+
+## Install and configure Entso-E binding, re-create the SpotPrice item.
+* Note that Entso-E Binding is included from openHAB 4.3.0 onwards which is scheduled to be released on 15 December 2024. It is available already in the 4.3.0 Milestone 4 pre-release for testing purposes. 
+* You need to copy the Entso-E security token from your old `config.js` file to the binding settings.
+* You previously had an Item called `SpotPrice`. The name of the item can obviously be different if you previously used some other name. Delete this Item and re-create it from the Channel of the Entso-E Binding as discussed in the separate documentation page linked below. Deleting the Item does not delete previosly stored data from your database, it only removes it from openHAB.
+* [See a separate documentation page on how to install and configure Entso-E Binding](https://github.com/masipila/openhab-spot-price-optimizer/wiki/4.x-%E2%80%90-Electricity-prices-with-openHAB-Bindings)
+* Important: Double check that you have configured the persistence strategy `forecast` for your price item, details are described on the documentation page! 
+* Verify that the binding works as instructed on the page linked above before proceeding to the next step.
+
+## Install and configure FMI Weather binding, re-create the weather items.
+* You previously had an Item called `FMIForecastTemperature`. The name of the item can obviously be different if you previously used some other name. Delete this Item and re-create it from the Channel of the weather binding as discussed in the separate documentation page linked below. Deleting the Item does not delete previosly stored data from your database, it only removes it from openHAB.
+* [See a separate documentation page on how to install and configure FMI Weather Binding](https://github.com/masipila/openhab-spot-price-optimizer/wiki/4.x-%E2%80%90-Weather-forecast-with-openHAB-Bindings)
+* Important: Double check that you have configured the persistence strategy `forecast` for your price item, details are described on the documentation page!
+* Verify that the binding works as instructed on the page linked above before proceeding to the next step.
+
+## Disable / remove the FetchSpotPrices Rule
+* openHAB Spot Price Optimizer 2.x and 3.x had a rule `FetchSpotPrices` which called the Entso-E API to fetch spot prices.
+* Since this task is now delegated to the Entso-E Binding, this old rule will no longer be needed (and will not work because the file entsoe.js has been removed in version 4.x).
+* Disable the rule `FetchSpotPrices` and once you have completed your upgrade, delete it permanently so that you won't accidentally activate it.
+
+## Disable / remove the FetchWeatherForecast Rule
+* openHAB Spot Price Optimizer 2.x and 3.x had a rule `FetchWeatherForecast` which called the FMI API to fetch weather forecast.
+* Since this task is now delegated to the weather Bindings, this old rule will no longer be needed (and will not work because the file fmi.js has been removed in version 4.x).
+* Disable the rule `FetchWeatherForecast` and once you have completed your upgrade, delete it permanently so that you won't accidentally activate it.
+
+## Set the persistence strategy to `forecast` for all your control point items
+* You have one or more Items which contain the control points for your devices, for example `BoilerControl` or `HeatPumpCompressorControl`
+* Configure the persistence strategy to `forecast` for all these Items.
+* Having the `forecast` persistence strategy is required because the optimization algorithms will prepare a control point timeseries with timestamps in the future. openHAB persistence service can only save them to the database if the persistence strategy is correctly set as `forecast`.
+* [Detailed instructions how to set the persistence strategy can be found in the usage example documentation.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/4.x-%E2%80%90-Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day#configure-the-persistence-strategy-of-your-control-item)
+
+## Modify all your optimization Rules
+* All your optimization rules need small modifications since we are now interacting with openHAB persistence layer instead of using the `influx.js` service which was part of this module in versions 2.x and 3.x.
+* First take a backup of your old script actions to a text file so that you can compare what you had before.
+* Carefully inspect the documentation examples for version 4.x usage:
+  * Usage example for GenericOptimizer
+  * Usage example for HeatingPeriodOptimizer
+
+### Key changes when using `GenericOptimizer` (all other optimizations except heating of a house)
+1. Remove references to `Influx` service which is removed from this module.
+
+2. Prices are now read directly from openHAB persistence service and passed to `GenericOptimizer` like this:
+ 
+```Javascript
+// Load module and create optimizer service.
+var { GenericOptimizer } = require('openhab-spot-price-optimizer/generic-optimizer.js');
+var optimizer = new GenericOptimizer();
+
+// Define price item
+var priceItem = items.getItem('SpotPrice');
+
+// Define the optimization window
+var start = time.toZDT('00:00').plusDays(1);
+var end = start.plusDays(1);
+
+// Read prices from openHAB persistence service
+var prices = priceItem.persistence.getAllStatesBetween(start, end);
+
+// Pass the prices to GenericOptimizer
+optimizer.setPrices(prices);
+
+// Your logic goes here...
+````
+
+3. At the end of the Rule, the `GenericOptimizer returns a timeseries of control points.
+* You can get the control points timeseries and save it to the control item with openHAB persistence like this:
+* Remember that the persistence strategy of your control point item must be configured to `forecast` as described above.
+
+```Javascript
+// Get control points from the GenericOptimizer service
+var timeseries = optimizer.getControlPoints();
+
+// Define your control item
+var controlItem = items.getItem('BoilerControl'); 
+
+// Save the control point timeseries to the database 
+controlItem.persistence.persist(timeseries);
+```
+
+# Support the development
+In addition to being home automation enthusiast, I'm also semi-professional athlete targeting the 2026 Winter Olympics in mixed doubles curling. If you like the Spot Price Optimizer and want to support our journey towards Milano-Cortina, you can do that by donating a sum of your choice to our curling club's bank account. Fundraising in Finland requires a permit, our permit number is RA/2024/1837.
+
+* Kisakallio Curling Club ry (VAT ID FI30644384)
+* IBAN: FI94 5280 0020 0319 02
+* BIC: OKOYFIHH
+* Reference number: 20006
+* Message (if you can't use the reference number): openhab optimizer
