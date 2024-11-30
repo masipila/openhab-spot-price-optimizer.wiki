@@ -41,7 +41,7 @@ As the name suggests, the `GenericOptimizer` algorithms are generic and can be u
 ![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/54faa316-2981-4112-b7bf-9f1a3a91e4d5)
 
 ## Version 3.x: Inline script action for the rule
-**Important** This script works only on version 3.x of openHAB Spot Price Optimizer. See separate script for version 4.x of openHAB Spot Price Optimizer.**
+**Important** This script works only on version 3.x of openHAB Spot Price Optimizer. See separate script for version 4.x of openHAB Spot Price Optimizer.
 * The following rule first reads the SpotPrice values from midnight to midnight
 * It then reads how many hours the boiler needs to be ON from the `BoilerHours` item
 * It then finds the cheapest consecutive period for this many hours.
@@ -80,7 +80,7 @@ influx.writePoints('BoilerControl', points);
 ```
 
 ## Version 4.x: Inline script action for the rule
-**Important** This script works only on version 4.x of openHAB Spot Price Optimizer**
+**Important** This script works only on version 4.x of openHAB Spot Price Optimizer.
 * The optimization window is defined to be tomorrow (from midnight to midnight)
 * It reads how many hours the boiler needs to be ON from the `BoilerHours` item
 * It then reads the `SpotPrice` prices from openHAB persistence service for the defined optimization window.
@@ -120,10 +120,10 @@ controlItem.persistence.persist(timeseries);
 [The `GenericOptimizer` optimizing class provides several optimization methods, which are documented with usage examples on a separate wiki page.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/GenericOptimizer-API-documentation)
 
 ## Invoke this Rule also after the spot prices have been fetched
-- The rule was defined to be run every time after the item `BoilerHours` changes. But what if this value is kept unchanged day after a day?
-- The solution is to modify the previously created `FetchSpotPrices` Rule so that we execute the `BoilerOptimizer` rule as an additional action immeidately after the spot prices have been fetched.
-- Go to edit the previously created `FetchSpotPrices` Rule and add the additional action as illustrated in the picture below.
-
+- The rule was defined to be run every time after the item `BoilerHours` changes. But what if this value is kept unchanged day after a day, what triggers this Rule to be executed?
+- The solution differs between versions 3.x and 4.x. of openHAB Spot Price Optimizer.
+  - **In version 3.x**, the solution is to modify the previously created `FetchSpotPrices` Rule so that we execute the `BoilerOptimizer` rule as an additional action immediately after the spot prices have been fetched.
+  - Go to edit the previously created `FetchSpotPrices` Rule and add the additional action as illustrated in the picture below.
 ![fetch-spot-price-execute-boiler-optimization](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/3a296b16-2b64-40f6-9d49-edc1db59be41)
 
 # Create a Rule 'BoilerController' to toggle the boiler ON and OFF
