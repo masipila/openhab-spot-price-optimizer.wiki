@@ -122,9 +122,13 @@ controlItem.persistence.persist(timeseries);
 ## Invoke this Rule also after the spot prices have been fetched
 - The rule was defined to be run every time after the item `BoilerHours` changes. But what if this value is kept unchanged day after a day, what triggers this Rule to be executed?
 - The solution differs between versions 3.x and 4.x. of openHAB Spot Price Optimizer.
-  - **In version 3.x**, the solution is to modify the previously created `FetchSpotPrices` Rule so that we execute the `BoilerOptimizer` rule as an additional action immediately after the spot prices have been fetched.
-  - Go to edit the previously created `FetchSpotPrices` Rule and add the additional action as illustrated in the picture below.
-![fetch-spot-price-execute-boiler-optimization](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/3a296b16-2b64-40f6-9d49-edc1db59be41)
+
+**In version 4.x**, the solution depends which Binding you use to fetch spot prices. The Entso-E Binding has a Channel which is triggered when new prices have been fetched. (If you're using some other Binding, you can also use time based trigger to run the rule for example at 15:00.)
+- Edit the `BoilerOptimizer` Rule which you just created above
+- Add a second trigger and select `Thing event`
+- Select the Thing `Day-ahead prices` and select `prices-received` as the channel that triggers the Rule as illustrated in the screenshot below.
+
+![image](https://github.com/user-attachments/assets/8f758f0f-2883-4b5c-ad96-05b427e6ad0a)
 
 # Create a Rule 'BoilerController' to toggle the boiler ON and OFF
 * This rule will run every 15 minutes and turn the boiler ON or OFF based on the current control point
