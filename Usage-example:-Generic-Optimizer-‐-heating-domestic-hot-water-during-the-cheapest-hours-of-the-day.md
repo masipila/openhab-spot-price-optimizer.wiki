@@ -1,6 +1,6 @@
 This page gives an example how to use the `GenericOptimizer` class of the `openhab-spot-price-optimizer` module.
 
-As the name suggests, the `GenericOptimizer` algorithms are generic and can be used for many different use cases such as charging electric vehicles. This page shows how to find cheapest hours of the day to heat the domestic hot water [with a water boiler that can be controlled with openHAB](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-water-boiler-using-a-contactor-and-relay-via-openHAB-GPIO-Binding). [Further examples can be found on separate documentation page.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/GenericOptimizer-API-documentation)
+As the name suggests, the `GenericOptimizer` algorithms are generic and can be used for many different use cases such as water boilers or charging electric vehicles. This page shows how to find given number of cheapest hours of the day to heat the domestic hot water [with a water boiler that can be controlled with openHAB](https://github.com/masipila/openhab-spot-price-optimizer/wiki/Controlling-a-water-boiler-using-a-contactor-and-relay-via-openHAB-GPIO-Binding). [Further examples can be found on separate documentation page.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/GenericOptimizer-API-documentation)
 
 **WARNING:** Do not try to optimize the heating of domestic hot water too agressively.
 * The boiler should always have enough hours to reach the thermostate max temperature.
