@@ -4,7 +4,7 @@ This documentation page provides detailed information about the optimization met
 
 # Table of Contents
 
-- [Complete example](#complete-example)
+- [Complete example for version 3.x](#complete-example)
 - [allowInPieces](#allowinpieces)
 - [allowPeriod](#allowperiod)
 - [allowIndividualHours](#allowindividualhours)
@@ -18,7 +18,38 @@ This documentation page provides detailed information about the optimization met
 
 ---
 
-# Complete example
+# Complete example for version 3.x
+All usage examples below assume that you have created the GenericOptimizer service and you have passed the prices for it like in the full example below.
+
+```Javascript
+// Load modules. Database connection parameters must be defined in config.js.
+var { Influx } = require('openhab-spot-price-optimizer/influx.js');
+var { GenericOptimizer } = require('openhab-spot-price-optimizer/generic-optimizer.js');
+
+// Create services.
+var influx = new Influx();
+var optimizer = new GenericOptimizer();
+
+// Optimize tomorrow.
+var start = time.toZDT('00:00').plusDays(1);
+var stop = start.plusDays(1);
+
+// Read spot prices from InfluxDB and pass them for the optimizer.
+prices = influx.getPoints('SpotPrice', start, stop);
+optimizer.setPrices(prices);
+
+// Read how many hours are needed from the BoilerHours item. Cast string to float.
+var item = items.getItem("BoilerHours");
+var hours = parseFloat(item.state);
+
+// Optimize the control points and save them to the database.
+optimizer.allowPeriod(hours);
+optimizer.blockAllRemaining();
+var points = optimizer.getControlPoints();
+influx.writePoints('BoilerControl', points);
+```
+
+# Complete example for version 4.x
 All usage examples below assume that you have created the GenericOptimizer service and you have passed the prices for it like in the full example below.
 
 ```Javascript
