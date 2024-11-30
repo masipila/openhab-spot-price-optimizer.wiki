@@ -32,10 +32,8 @@ The following instructions will install version 4.x of openHAB Spot Price Optimi
 * Version 3.x only:
   * Restore your configuration file `config.js` to `automation/js/node_modules/openhab-spot-price-optimizer/config.js`
   * Version 4.x does not have this file anymore so it does not need to be restored. Entso-E token is configured to the Entso-E Binding and Influx DB connection parameters to openHAB persistence service settings.
-* Version 3.x:
-  * Go to Settings / Rules on your openHAB installation. Re-save all Rules that use openhab-spot-price-optimizer to refresh openHAB javascript cache.
-* Version 4.x:
-  * Your Rules need several changes. See the separate instructions below.
+* Go to Settings / Rules on your openHAB installation. Re-save all Rules that use openhab-spot-price-optimizer to refresh openHAB javascript cache.
+  * Note that when upgrading to version 4.x, your Rules need several changes. See the separate instructions below.
 * Test your rules and check your openHAB logs.
 
 # Instructions when upgrading to version 4.x
