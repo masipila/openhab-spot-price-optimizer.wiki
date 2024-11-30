@@ -26,22 +26,22 @@ As the name suggests, the `GenericOptimizer` algorithms are generic and can be u
 ![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/fc0e1cdc-dc44-4dc5-a0b4-55c07342fd65)
 
 ## Create an item 'BoilerControl'
-* The rule below optimizes when the boiler should heat water and writes `BoilerControl` _control points_ to the Influx database.
+* The rule below optimizes when the boiler should heat water and writes `BoilerControl` _control points_ timeseries to our database.
 * The type of this Item must be Number
 * [See an example of control point visualization chart](https://github.com/masipila/openhab-spot-price-optimizer/wiki/UI-example:-Chart-with-spot-prices,-temperature-and-control-points)
 
 ![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/7cecdf15-0978-456e-bf7d-d274fc271f30)
 
 # Create a Rule 'BoilerOptimizer' to calculate the control points
-* This rule will create the _control points_ for each hour of the day
-* Control point value 1 means the power supply will be ON during that hour and value 0 means that power supply will be OFF during that hour.
+* This rule will create _control points_ for each 15 minute period of the day
+* Control point value 1 means the power supply will be ON during and value 0 means that power supply will be OFF.
 * This Rule will be triggered whenever the Item `BoilerHours` changes.
-* We will also modify the `FetchSpotPrices` rule so that this Rule will be invoked right after the spot prices have been fetched, see below.
+* We will also configure this Rule to be run after the spot prices have been fetched.
 
 ![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/54faa316-2981-4112-b7bf-9f1a3a91e4d5)
 
 ## Version 3.x: Inline script action for the rule
-**Important** This script works only on version 3.x of openHAB Spot Price Optimizer**
+**Important** This script works only on version 3.x of openHAB Spot Price Optimizer. See separate script for version 4.x of openHAB Spot Price Optimizer.**
 * The following rule first reads the SpotPrice values from midnight to midnight
 * It then reads how many hours the boiler needs to be ON from the `BoilerHours` item
 * It then finds the cheapest consecutive period for this many hours.
