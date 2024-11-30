@@ -19,7 +19,7 @@
 
 ## 3.x Usage examples
 ### [3.x GenericOptimizer usage example: water boiler](./3.x-‐-Usage-example:-Generic-Optimizer-‐-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
-### [Heating Period Optimizer usage example: optimizing the heating of a house](./Usage-example:-Heating-period-optimizer)
+### [3.x Heating Period Optimizer usage example: optimizing the heating of a house](./3.x-‐-Usage-example:-Heating-period-optimizer)
 ### [GenericOptimizer: full API documentation with examples](./GenericOptimizer-API-documentation)
 
 ## 4.x Usage examples
