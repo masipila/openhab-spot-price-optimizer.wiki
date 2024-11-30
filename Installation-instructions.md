@@ -114,7 +114,7 @@ optimizer.setPrices(prices);
 // Your logic goes here...
 ````
 
-3. At the end of the Rule, the `GenericOptimizer returns a timeseries of control points.
+3. At the end of the Rule, the `GenericOptimizer` returns a timeseries of control points.
 * You can get the control points timeseries and save it to the control item with openHAB persistence like this:
 * Remember that the persistence strategy of your control point item must be configured to `forecast` as described above.
 
