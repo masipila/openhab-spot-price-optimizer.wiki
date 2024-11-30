@@ -18,7 +18,7 @@
 ### [4.x - Using the FMI Weather Binding](./4.x-‐-Weather-forecast-with-openHAB-Bindings)
 
 ## 3.x Usage examples
-### [3.x GenericOptimizer usage example: water boiler](./3.x---Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
+### [3.x GenericOptimizer usage example: water boiler](./3.x-‐-Usage-example:-Generic-Optimizer-‐-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
 ### [Heating Period Optimizer usage example: optimizing the heating of a house](./Usage-example:-Heating-period-optimizer)
 ### [GenericOptimizer: full API documentation with examples](./GenericOptimizer-API-documentation)
 
