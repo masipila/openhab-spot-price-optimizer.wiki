@@ -17,11 +17,13 @@
 ### [Controlling a water boiler](./Controlling-a-water-boiler-using-a-contactor-and-relay-via-openHAB-GPIO-Binding)
 ### [Controlling a ground source heat pump](./Controlling-a-Nibe-F1226-ground-source-heat-pump-using-a-relay-via-openHAB-GPIO-Binding)
 
-## Usage examples
-### [GenericOptimizer usage example: water boiler](./3.x---Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
-### [GenericOptimizer usage example: water boiler](./4.x-‐-Usage-example:-Generic-Optimizer-‐-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
+## 3.x Usage examples
+### [3.x GenericOptimizer usage example: water boiler](./3.x---Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
 ### [Heating Period Optimizer usage example: optimizing the heating of a house](./Usage-example:-Heating-period-optimizer)
 ### [GenericOptimizer: full API documentation with examples](./GenericOptimizer-API-documentation)
+
+## 4.x Usage examples
+### [4.x GenericOptimizer usage example: water boiler](./4.x-‐-Usage-example:-Generic-Optimizer-‐-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
 
 ## UI examples
 ### [Chart spot prices, temperature and control points](./UI-example:-Chart-with-spot-prices,-temperature-and-control-points)
