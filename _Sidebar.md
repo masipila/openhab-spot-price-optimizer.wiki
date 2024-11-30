@@ -24,6 +24,8 @@
 
 ## 4.x Usage examples
 ### [4.x GenericOptimizer usage example: water boiler](./4.x-‐-Usage-example:-Generic-Optimizer-‐-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
+### [4.x Heating Period Optimizer usage example: optimizing the heating of a house](./4.x-%E2%80%90-Usage-example:-Heating-period-optimizer))
+### [GenericOptimizer: full API documentation with examples](./GenericOptimizer-API-documentation)
 
 ## UI examples
 ### [Chart spot prices, temperature and control points](./UI-example:-Chart-with-spot-prices,-temperature-and-control-points)
