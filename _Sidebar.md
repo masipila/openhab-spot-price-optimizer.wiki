@@ -3,7 +3,7 @@
 
 ## System requirements and installation
 ### [System requirements and pre-requisites](./System-requirements-and-pre%E2%80%90requisites)
-### [Installation instructions](./Installation-instructions)
+### [Installation and update instructions](./Installation-instructions)
 
 ## **Hardware examples**
 ### [Controlling a water boiler](./Controlling-a-water-boiler-using-a-contactor-and-relay-via-openHAB-GPIO-Binding)
