@@ -5,7 +5,9 @@ Versions 3.x and 4.x of openHAB Spot Price Optimizer have a fundamental differen
   * [FMI Weather Binding](https://www.openhab.org/addons/bindings/fmiweather/) is known to work with this solution and provides data for Scandinavia but as mentioned, any weather forecast binding which persists the data as a proper `forecast` timeseries will work.
   * [Entso-E Binding](https://next.openhab.org/addons/bindings/entsoe/) included in the upcoming openHAB 4.3.0 is known to work with this solution but as mentioned, any binding which persists the price data as a proper `forecast` timeseries will work.
 
-# Installation instructions for completely new installs (this will install version 4.x of openHAB Spot Price Optimizer)
+# Installation instructions for completely new installs 
+The following instructions will install version 4.x of openHAB Spot Price Optimizer. You can install version 3.x if you prefer to do so but be aware that it is considered deprecated. This means in practice that I will support 3.x with bugfixes until openHAB 4.4.0 or openHAB 5.0.0 is released (whichever comes first) but all new features will only go to version 4.x of openHAB Spot Price Optimizer.  
+
 * [Ensure that all pre-requisites have been met.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/System-requirements-and-pre%E2%80%90requisites)
 * The `openhab-spot-price-optimizer` is written in Javascript and published as a `npm` package.
 * Go to the command line of your openHAB server and navigate to your openHAB `automation/js` directory.
