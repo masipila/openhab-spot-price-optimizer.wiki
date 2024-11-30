@@ -46,6 +46,7 @@ As mentioned above, version 4.x has fundamental changes compared to the previous
 * Set the persistence strategy to `forecast` for all your control point items
 * Modify all your optimization Rules
 * Modify all your controller Rules
+* Modify your chart configuration
 
 ## Pause all your controller Rules
 * You have one or more *controller rules* which are running every 15 minutes / every hour and which toggle your devices ON or OFF
@@ -128,6 +129,17 @@ var controlItem = items.getItem('BoilerControl');
 // Save the control point timeseries to the database 
 controlItem.persistence.persist(timeseries);
 ```
+## Modify your chart configuration
+If you have create a Chart page that visualizes the price data together with your control points, the chart needs one minor adjustment.
+![image](https://github.com/user-attachments/assets/2477c039-acad-4ef0-8c9a-8e845fb3556a)
+
+* The resolution of the price data will be 60 minutes in most countries whereas the resolution of the control points will be 15 minutes
+* Previously the step-line for prices was configured so that the point is in the `middle` of the line as illustrated in the screenshot above
+* Now the step-line for prices need to be `end` of the line so that the prices and control points will be displayed correctly.
+* The change needs to be done in the YAML code of your chart page, the screenshot below highlights the line which needs to be changed.
+![image](https://github.com/user-attachments/assets/6805d379-ffc1-44e7-973c-d0476212618f)
+
+(Note that openHAB will render the price data so that the last price point is at 23:00. Previously the price points for 23:15, 23:30 and 23:45 were present as well so they were displayed but now that the price resolution is 60 minutes, the price point of 23:00 is the last one of the day and thus that is the last point that will be displayed.)
 
 # Support the development
 In addition to being home automation enthusiast, I'm also semi-professional athlete targeting the 2026 Winter Olympics in mixed doubles curling. If you like the Spot Price Optimizer and want to support our journey towards Milano-Cortina, you can do that by donating a sum of your choice to our curling club's bank account. Fundraising in Finland requires a permit, our permit number is RA/2024/1837.
