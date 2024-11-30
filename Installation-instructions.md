@@ -38,7 +38,7 @@ The following instructions will install version 4.x of openHAB Spot Price Optimi
 
 # Instructions when upgrading to version 4.x
 As mentioned above, version 4.x has fundamental changes compared to the previous versions. Here is the overview of the changes that you need to perform after you have installed the new npm package.
-* Pause all your controller Rules
+* Pause all your controller Rules (the ones that are run every 15 minutes / every hour to toggle your devices ON or OFF)
 * Install and configure Entso-E binding (or any other Binding that provides price data) and verify it is working properly
 * Install and configure FMI Weather binding (or any other Binding that provides weather data) and verify it is working properly
 * Disable or remove the FetchSpotPrices Rule
