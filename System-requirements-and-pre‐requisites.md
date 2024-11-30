@@ -39,14 +39,6 @@ The spot prices are read from the Entso-E Transparency Platform API.
 * For users of version 3.x: [Identify the _bidding zone_ code for the area you live in](https://eepublicdownloads.entsoe.eu/clean-documents/EDI/Library/Market_Areas_v2.1.pdf). For example Finland's bidding zone is `10YFI-1--------U`.
 * For users of version 4.x: The bidding zone can be selected from openHAB user interface so you don't need to check it from the PDF file linked above.
 
-# Test InfluxDB persistence with your Items
-* Two Items, `HeatPumpCompressor` and `BoilerPower` are created in the separate step-by-step examples. 
-* Toggle your switch Item on/off for a couple of times. 
-* Log in to your Influx DB Data Explorer and verify that you are able to see the Item state changes that openHAB persistence layer has written there.
-* Influx Data Explorer can be accessed with a web browser from the port 8086 of your InfuxDB server, see a screenshot below.
-
-![image](https://github.com/masipila/openhab-spot-price-optimizer/assets/20110757/911c5c68-0d8f-4a7c-adc7-9f537f386ac8)
-
 # Verify that you are able to view openHAB log entries
 * If you are using openHABian operating system image, you can install Frontail log viewer with the openHABian configuration tool. 
    * Frontail allows you to view logs with a web browser from port 9001 of your openHAB server.
