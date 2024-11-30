@@ -137,6 +137,7 @@ If you have create a Chart page that visualizes the price data together with you
 * Previously the step-line for prices was configured so that the point is in the `middle` of the line as illustrated in the screenshot above
 * Now the step-line for prices need to be `end` of the line so that the prices and control points will be displayed correctly.
 * The change needs to be done in the YAML code of your chart page, the screenshot below highlights the line which needs to be changed.
+
 ![image](https://github.com/user-attachments/assets/6805d379-ffc1-44e7-973c-d0476212618f)
 
 (Note that openHAB will render the price data so that the last price point is at 23:00. Previously the price points for 23:15, 23:30 and 23:45 were present as well so they were displayed but now that the price resolution is 60 minutes, the price point of 23:00 is the last one of the day and thus that is the last point that will be displayed.)
