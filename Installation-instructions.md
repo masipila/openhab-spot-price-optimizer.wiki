@@ -88,7 +88,7 @@ As mentioned above, version 4.x has fundamental changes compared to the previous
   * Usage example for GenericOptimizer
   * Usage example for HeatingPeriodOptimizer
 
-### Key changes when using `GenericOptimizer` (all other optimizations except heating of a house)
+### Key changes
 1. Remove references to `Influx` service which is removed from this module.
 
 2. Prices are now read directly from openHAB persistence service and passed to `GenericOptimizer` like this:
@@ -115,8 +115,8 @@ optimizer.setPrices(prices);
 ````
 
 3. At the end of the Rule, the `GenericOptimizer` returns a timeseries of control points.
-* You can get the control points timeseries and save it to the control item with openHAB persistence like this:
-* Remember that the persistence strategy of your control point item must be configured to `forecast` as described above.
+* You can get the control points timeseries and save it to the control item with openHAB persistence like shown below.
+* Remember that the persistence strategy of your control point Item must be configured to `forecast`.
 
 ```Javascript
 // Get control points from the GenericOptimizer service
