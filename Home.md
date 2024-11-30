@@ -1,4 +1,4 @@
-openHAB Spot Price Optimizer helps you to optimize energy consumption to the cheapest times of the day using [openHAB home automation system](https://www.openhab.org/).
+openHAB Spot Price Optimizer is an Energy Management System (EMS) that helps you to optimize energy consumption to the cheapest times of the day using [openHAB home automation system](https://www.openhab.org/).
 
 Spot priced electricity contract means that the price of electricity is different for every hour of the day. The day-ahead prices for most European countries are published at around 13.15 CET/CEST on the [Entso-E Transparency Platform](https://transparency.entsoe.eu).
 
