@@ -308,3 +308,11 @@ This is actually how the [HeatingPeriodOptimizer](./Usage-example:-Heating-perio
 - After all non-flexible heating needs have been allocated, it uses the `allowInPieces` method to allocate all flexible heating needs without start and end constraints
 - And finally it blocks all remaining slot.
 - (Additionally it has the mechanisms to avoid too short heating periods / merging two heating periods if there is too short gap between heating periods, but these are explained on the HeatingPeriodOptimizer page)
+
+# Support the development
+In addition to being home automation enthusiast, I'm also semi-professional athlete targeting the 2026 Winter Olympics in mixed doubles curling. If you like the Spot Price Optimizer and want to support our journey towards Milano-Cortina, you can do that by donating a sum of your choice to our curling club's bank account. Fundraising in Finland requires a permit, our permit number is RA/2024/1837.
+* Kisakallio Curling Club ry (VAT ID FI30644384)
+* IBAN: FI94 5280 0020 0319 02
+* BIC: OKOYFIHH
+* Reference number: 20006
+* Message (if you can't use the reference number): openhab optimizer
