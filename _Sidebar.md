@@ -12,6 +12,7 @@
 ## Fetching price data
 ### [3.x - Using Spot Price Optimizer](./3.x-‐-Usage-example:-Fetch-spot-prices-from-Entso‐E-API)
 ### [4.x - Using the Entso-E Binding](./4.x-‐-Electricity-prices-with-openHAB-Bindings)
+### [4.x - Calculate distribution price and total price](4.x-‐-Calculate-distribution-and-total-price)
 
 ## Fetching weather forecast
 ### [3.x - Using Spot Price Optimizer](./3.x-‐-Fetching-weather-forecast-from-Finnish-Meteorology-Insititute-(FMI)-API)
