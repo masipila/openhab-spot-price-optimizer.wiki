@@ -21,6 +21,7 @@ config:
   label: Prices & Controls
   order: "-15"
   sidebar: true
+  future: true
 slots:
   grid:
     - component: oh-chart-grid
@@ -48,10 +49,12 @@ slots:
         type: line
         xAxisIndex: 0
         yAxisIndex: 0
+        noItemState: true
+        noBoundary: true
     - component: oh-time-series
       config:
         gridIndex: 0
-        item: FMIForecastTemperature
+        item: FMI_Weather_Forecast_Temperature
         markLine:
           data:
             - label:
@@ -62,6 +65,9 @@ slots:
         type: line
         xAxisIndex: 0
         yAxisIndex: 1
+        noItemState: true
+        noBoundary: true
+        service: influxdb
     - component: oh-time-series
       config:
         gridIndex: 0
@@ -72,6 +78,8 @@ slots:
         type: bar
         xAxisIndex: 0
         yAxisIndex: 2
+        noItemState: true
+        noBoundary: true
     - component: oh-time-series
       config:
         gridIndex: 0
@@ -82,6 +90,8 @@ slots:
         type: bar
         xAxisIndex: 0
         yAxisIndex: 2
+        noItemState: true
+        noBoundary: true
   tooltip:
     - component: oh-chart-tooltip
       config:
