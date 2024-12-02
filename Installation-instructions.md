@@ -118,7 +118,9 @@ controlItem.persistence.persist(timeseries);
 4. Also notice that the Rules need a delay. Examples are provided on the documentation pages linked above. The background for this is that the optimization Rules are triggered as soon as the Entso-E binding fires the `prices-received` trigger channel. At this time, the openHAB process that writes the prices to your database is most probably not yet completed, so the optimization Rules do not yet have the price data available.
 
 ## Modify your chart configuration
-If you have created a Chart page that visualizes the price data together with your control points, the chart needs one minor adjustment.
+If you have [created a Chart page that visualizes the price data together with your control points](./UI-example:-Chart-with-spot-prices,-temperature-and-control-points), the chart needs small adjustments.
+
+**Change step-line from `middle` to `end`**
 ![image](https://github.com/user-attachments/assets/2477c039-acad-4ef0-8c9a-8e845fb3556a)
 
 * The resolution of the price data will be 60 minutes in most countries whereas the resolution of your control points remain as 15 minutes
@@ -127,6 +129,13 @@ If you have created a Chart page that visualizes the price data together with yo
 * The change needs to be done in the YAML code of your chart page, the screenshot below highlights the line which needs to be changed.
 
 ![image](https://github.com/user-attachments/assets/6805d379-ffc1-44e7-973c-d0476212618f)
+
+**Apply the new settings introduced in openHAB 4.3.0**
+* In the chart configuration, click "Configure series" for each time series that you have in your chart
+* Enable advance settings, and ensure that _Don't include boundary_ and _Don't include Item state_ are enabled
+* If you have multiple persistence services running (such as InfluxDB and RRD4j), ensure that your chart is rendering the data from the InfluxDB persistence service.
+* Screenshot below highlights these configuration options.
+![image](https://github.com/user-attachments/assets/e49509ea-d01c-4ba8-a053-a5b2a309f699)
 
 (Note that openHAB will render the price data so that the last price point is at 23:00. Previously the price points for 23:15, 23:30 and 23:45 were present as well so they were displayed but now that the price resolution is 60 minutes, the price point of 23:00 is the last one of the day and thus that is the last point that will be displayed.)
 
