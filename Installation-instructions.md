@@ -37,16 +37,7 @@ The following instructions will install version 4.x of openHAB Spot Price Optimi
 * Test your rules and check your openHAB logs.
 
 # Instructions when upgrading to version 4.x
-As mentioned above, version 4.x has fundamental changes compared to the previous versions. Here is the overview of the changes that you need to perform after you have installed the new npm package.
-* Pause all your controller Rules (the ones that are run every 15 minutes / every hour to toggle your devices ON or OFF)
-* Disable or remove the FetchSpotPrices Rule
-* Disable or remove the FetchWeatherForecast Rule
-* Install and configure Entso-E binding (or any other Binding that provides price data) and verify it is working properly
-* Install and configure FMI Weather binding (or any other Binding that provides weather data) and verify it is working properly
-* Add all control point items to the `forecast` persistence strategy
-* Modify all your optimization Rules
-* Modify all your controller Rules
-* Modify your chart configuration
+As mentioned above, version 4.x has fundamental changes compared to the previous versions. Below you will find a list of tasks you need to perform after you have installed the new npm package.
 
 ## Pause all your controller Rules
 * You have one or more *controller rules* which are running every 15 minutes / every hour and which toggle your devices ON or OFF
@@ -69,6 +60,7 @@ As mentioned above, version 4.x has fundamental changes compared to the previous
 * [See a separate documentation page on how to install and configure Entso-E Binding](https://github.com/masipila/openhab-spot-price-optimizer/wiki/4.x-%E2%80%90-Electricity-prices-with-openHAB-Bindings)
 * Important: Double check that you configure the persistence strategy `forecast` for your `SpotPrice` Item, details are described on the documentation page!
 * Verify that the binding works as expected before proceeding to the next step.
+* Entso-E binding has a configuration option to specify how many days of history you want to load. Make sure to use at least 1 day here. See considerations for existing data below.
 
 ## Install and configure FMI Weather binding, re-create the weather forecast items.
 * You previously had an Item called `FMIForecastTemperature`. The name of the item can obviously be different if you previously used some other name. Delete this Item and re-create it from the Channel of the weather binding as discussed in the separate documentation page linked below. (Deleting the Item does not delete previously stored data from your database, it only removes it from openHAB, so this is a safe operation to do).
@@ -76,9 +68,10 @@ As mentioned above, version 4.x has fundamental changes compared to the previous
 * Important: Double check that you have configured the persistence strategy `forecast` for your weather forecast items, details are described on the documentation page!
 * Verify that the binding works as expected before proceeding to the next step.
 
-## Add all control point items to the `forecast` persistence strategy
+## Add all control point items and price items to the `forecast` persistence strategy
 * By now you should already have a `forecast` persistence strategy for your SpotPrice and weather forecast Items.`
 * Add all your control point items (such as `BoilerControl`, `HeatPumpCompressorControl`) to this `forecast` persistence strategy. 
+* If you're using the `TariffCalculator` to calculate distribution price and total price, also add those Items to the `forecast` persistence strategy.
 * Having the `forecast` persistence strategy is required because the optimization algorithms will prepare a control point timeseries with timestamps in the future. openHAB persistence service will store them correctly only if the persistence strategy is set as `forecast`. If your charts show data only until the current moment but not to the future, it's an indication that you're missing this step.
 * Also make sure that these items (price items, weather forecast items, control point items) do not have any other persistence strategies such as `everyChange` or `everyUpdate` because those would result in additional records being saved to your database. If you're seeing narrow spikes in your Chart page instead of the normal bar charts, it's an indication that you're missing this step.
 * [Detailed instructions how to set the persistence strategy can be found in the usage example documentation.](https://github.com/masipila/openhab-spot-price-optimizer/wiki/4.x-%E2%80%90-Usage-example:-Generic-Optimizer-%E2%80%90-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day#configure-the-persistence-strategy-of-your-control-item)
@@ -116,6 +109,12 @@ controlItem.persistence.persist(timeseries);
 ```
 
 4. Also notice that the Rules need a delay. Examples are provided on the documentation pages linked above. The background for this is that the optimization Rules are triggered as soon as the Entso-E binding fires the `prices-received` trigger channel. At this time, the openHAB process that writes the prices to your database is most probably not yet completed, so the optimization Rules do not yet have the price data available.
+
+## Considerations for existing data
+* As stated above, deleting the `SpotPrice` Item and re-creating it from the Entso-E binding does not delete the existing data in your database.
+* The fact that the previous version of openHAB Spot Price Optimizer used a 15 minute resolution for storing the prices and Entso-E binding provides the data in 60 minute resolution has one gotcha for countries which are on Eastern European time zone. Countries in EET get the price for the hour of 00:00 - 01:00 every day so you have the first hour of the day with 15 minute time resolution and all the new data will be on 60 minute time resolution.
+  * In the Entso-E binding settings, define the `Historic Data` parameter to contain a value of at least 1 day. This will overwrite today's 15 minute resolution prices with 60 minute prices, which means that everything will work as expected when you run the optimizations.
+  * If you had used the `TariffCalculator` to calculate the distribution price and total price, the same thing applies there, your `TotalPrice` item has existing data for the first hour of the day with 15 minute resolution. Run your distribution price calculation and total price calculation rule once with `var start = time.toZDT(00:00);` which means (starting) midnight of today, and your distribution and total price for today will be overwritten with 60 minute time resolution and all optimizations will work as expected.
 
 ## Modify your chart configuration
 If you have [created a Chart page that visualizes the price data together with your control points](./UI-example:-Chart-with-spot-prices,-temperature-and-control-points), the chart needs small adjustments.
