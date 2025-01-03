@@ -18,25 +18,15 @@ The following instructions will install version 4.x of openHAB Spot Price Optimi
    * This will create a directory `automation/js/node_modules` (if it does not exist already) and automatically download the latest version of `openhab-spot-price-optimizer` there
 * You can now write openHAB Rules or Scripts to calculate the needed amount of heating based on the weather forecast and use the optimization algorithms. See examples from separate wiki pages.
 
-# Update instructions from 2.x or 3.x to 4.x
-* Go to the command line of your openHAB server and navigate to your openHAB `automation/js/node_modules/openhab-spot-price-optimizer` directory.
-   * If you are using openHABian operating system image, this is `/etc/openhab/automation/js/node_modules/openhab-spot-price-optimizer`
-* Take a backup of your `config.js` configuration file and save it outside of `/etc/openhab/automation/js`, for example your home directory. You won't need this file with 4.x anymore but it's good to have it available if you need to return to previous version.
-* Go to `automation/js` directory
-* If you are upgrading from version 2.0.x to version 3:
-    * Update the module to version 3 with command `npm install openhab-spot-price-optimizer@3`
-* If you are upgrading from version 3.0.x to version 4:
-    * Update the module to version 4 with command `npm install openhab-spot-price-optimizer@4`
-* If you are updating a patch release, for example from 3.0.0 to 3.0.1 or from 4.0.0 to 4.0.1:
-    * Update the module the latest version with command `npm update openhab-spot-price-optimizer`
-* Version 3.x only:
-  * Restore your configuration file `config.js` to `automation/js/node_modules/openhab-spot-price-optimizer/config.js`
-  * Version 4.x does not have this file anymore so it does not need to be restored. Entso-E token is configured to the Entso-E Binding and Influx DB connection parameters to openHAB persistence service settings.
+# Update instructions for minor updates
+These instructions apply for minor updates, for example from 4.0.2 to 4.1.0. If you are doing a major update for example from 3.x to 4.x, see separate instructions below.
+* Go to the command line of your openHAB server and navigate to `automation/js` directory under openHAB conf.
+   * If you are using openHABian operating system image, this is `/etc/openhab/automation/js`
+* Update the module to the latest version with command `npm update openhab-spot-price-optimizer`
 * Go to Settings / Rules on your openHAB installation. Re-save all Rules that use openhab-spot-price-optimizer to refresh openHAB javascript cache.
-  * Note that when upgrading to version 4.x, your Rules need several changes. See the separate instructions below.
 * Test your rules and check your openHAB logs.
 
-# Instructions when upgrading to version 4.x
+# Instructions when upgrading 2.x/3.x to version 4.x
 As mentioned above, version 4.x has fundamental changes compared to the previous versions. Many existing users will also update to openHAB 4.3.0 at the same go. The instructions below contains the recommended order for performing the updates.
 
 ## Pause all your controller Rules
@@ -80,8 +70,10 @@ As mentioned above, version 4.x has fundamental changes compared to the previous
 
 ## Update openHAB Spot Price Optimizer to version 4.x.x
 * You should now have openHAB updated to version 4.3.0 or higher and Entso-E and FMI Weather Bindings have been configured.
-* Update openHAB Spot Price Optimizer npm package to version 4. The commands are provided above.
-* There is no `config.js` file anymore so all you need to do is to run the npm command as instructed above.
+* Update openHAB Spot Price Optimizer npm package to version 4:
+   * Go to the command line of your openHAB server and navigate to your openHAB `automation/js` directory.
+   * If you are using openHABian operating system image, this is `/etc/openhab/automation/js`
+   * Update the module to version 4 with command `npm install openhab-spot-price-optimizer@4`
 
 ## Add all your control point items and optional other price items to the `AllForecastItems` persistence strategy
 * By now you should already have a persistence strategy configured for the `AllForecastItems` group.
