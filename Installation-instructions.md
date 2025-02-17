@@ -158,12 +158,3 @@ If you have [created a Chart page that visualizes the price data together with y
 ![image](https://github.com/user-attachments/assets/e49509ea-d01c-4ba8-a053-a5b2a309f699)
 
 (Note that openHAB will render the price data so that the last price point is at 23:00. Previously the price points for 23:15, 23:30 and 23:45 were present as well so they were displayed but now that the price resolution is 60 minutes, the price point of 23:00 is the last one of the day and thus that is the last point that will be displayed.)
-
-# Support the development
-In addition to being home automation enthusiast, I'm also semi-professional athlete targeting the 2026 Winter Olympics in mixed doubles curling. If you like the Spot Price Optimizer and want to support our journey towards Milano-Cortina, you can do that by donating a sum of your choice to our curling club's bank account. Fundraising in Finland requires a permit, our permit number is RA/2024/1837.
-
-* Kisakallio Curling Club ry (VAT ID FI30644384)
-* IBAN: FI94 5280 0020 0319 02
-* BIC: OKOYFIHH
-* Reference number: 20006
-* Message (if you can't use the reference number): openhab optimizer
