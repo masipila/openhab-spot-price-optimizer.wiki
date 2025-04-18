@@ -4,7 +4,7 @@ Versions 3.x and 4.x of openHAB Spot Price Optimizer have a fundamental differen
 * openHAB version 4.2 introduced support to persist timeseries with future timestamps which allows openHAB Bindings to store forecasts as a proper timeseries. Thanks to this great improvement, version 4.x of openHAB Spot Price Optimizer can now focus solely on optimization algorithms and leave the fetching of spot prices and weather forecasts to Bindings which are dedicated just for that purpose. You can use your favorite Binding as long as they persist the weather forecast and spot price data as a proper `forecast` timeseries.
   * [FMI Weather Binding](https://www.openhab.org/addons/bindings/fmiweather/) is known to work with this solution and provides data for Scandinavia but as mentioned, any weather forecast binding which persists the data as a proper `forecast` timeseries will work.
   * [Entso-E Binding](https://next.openhab.org/addons/bindings/entsoe/) included in the upcoming openHAB 4.3.0 is known to work with this solution but as mentioned, any binding which persists the price data as a proper `forecast` timeseries will work.
-* openHAB Spot Price Optimizer 3.x is considered deprecated and will be supported with bugfixes until 31.7.2025. All new features will only go to version 4.x of openHAB Spot Price Optimizer.
+* openHAB Spot Price Optimizer 3.x is considered deprecated and will be supported with bugfixes until 10.6.2025. All new features will only go to version 4.x of openHAB Spot Price Optimizer.
 
 # Installation instructions for completely new installs 
 The following instructions will install version 4.x of openHAB Spot Price Optimizer. You can install version 3.x if you prefer to do so but be aware that it is considered deprecated.
