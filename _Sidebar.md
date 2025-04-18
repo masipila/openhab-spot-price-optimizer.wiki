@@ -25,7 +25,7 @@
 
 ## 4.x Usage examples
 ### [4.x GenericOptimizer usage example: water boiler](./4.x-‐-Usage-example:-Generic-Optimizer-‐-heating-domestic-hot-water-during-the-cheapest-hours-of-the-day)
-### [4.x Heating Period Optimizer usage example: optimizing the heating of a house](./4.x-%E2%80%90-Usage-example:-Heating-period-optimizer))
+### [4.x Heating Period Optimizer usage example: optimizing the heating of a house](./4.x-%E2%80%90-Usage-example:-Heating-period-optimizer)
 ### [4.x Load balancing](./4.x-‐-Load-balancing)
 ### [GenericOptimizer: full API documentation with examples](./GenericOptimizer-API-documentation)
 
