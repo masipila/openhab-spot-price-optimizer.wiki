@@ -129,6 +129,8 @@ To force the Heat Pump Compressor ON or OFF, we do not want to run the whole opt
 
 The Script Action for this Rule is below (scripting language is again ECMAScript). It reads the datetime from the Item `HeatPumpForcedOn` and writes 4 control points to the database with value `1`, which means that the heat pump compressor is allowed to run.
 
+### Script for version 3.x of openHAB Spot Price Optimizer
+The following script works with version 3.x of openHAB Spot Price Optimizer. See a separate script below for version 4.x
 ```Javascript
 // Load modules. Database connection parameters must be defined in config.js.
 var { Influx } = require('openhab-spot-price-optimizer/influx.js');
@@ -156,12 +158,43 @@ for (var i=0; i < 4; i++) {
 var item = 'HeatPumpCompressorControl';
 influx.writePoints(item, points);
 ```
+
+### Script for version 4.x of openHAB Spot Price Optimizer
+The following script works with version 4.x of openHAB Spot Price Optimizer. See a separate script above for version 3.x
+```Javascript
+// Read the hour that should be forced ON.
+var item = items.getItem("HeatPumpCompressorForceOn");
+var datetime = time.toZDT(item.state);
+
+// Get minutes and compute how many minutes needs to be added to reach next 15 min.
+var minutes = datetime.minute();
+var remainder = minutes % 15;
+var minutesToAdd = remainder === 0 ? 0 : (15 - remainder);
+var rounded = datetime.plusMinutes(minutesToAdd).withSecond(0).withNano(0);
+
+// Prepare the measurement point.
+var ts = new items.TimeSeries('REPLACE');
+var resolution = time.Duration.parse('PT15M');
+for (i=0; i < 4; i++) {
+  var zdt = rounded.plus(resolution.multipliedBy(i));
+  var value = "1";
+  ts.add(zdt, value);
+}
+
+// Write the control point to the database.
+var controlItem = items.getItem("HeatPumpCompressorControl");
+controlItem.persistence.persist(ts);
+```
+
 ## Create a new Rule to force Heat Pump Compressor OFF
 We also need to create a Rule which write control points when the item `HeatPumpForcedOff` is updated on the Control Parameters page.
 
 ![image](https://github.com/user-attachments/assets/92c2643d-c618-474c-8125-99fbcee8b156)
 
 The Script Action (scripting language is again ECMAScript) for this Rule is below. It reads the datetime from the Item `HeatPumpForcedOff` and writes 4 control points to the database with value `0`, which means that the heat pump compressor is not allowed to run.
+
+### Script for version 3.x of openHAB Spot Price Optimizer
+The following script works with version 3.x of openHAB Spot Price Optimizer. See a separate script below for version 4.x
 
 ```Javascript
 // Load modules. Database connection parameters must be defined in config.js.
@@ -189,4 +222,32 @@ for (var i=0; i < 4; i++) {
 // Write the control point to the database.
 var item = 'HeatPumpCompressorControl';
 influx.writePoints(item, points);
+```
+### Script for version 4.x of openHAB Spot Price Optimizer
+The following script works with version 4.x of openHAB Spot Price Optimizer. See a separate script above for version 3.x
+
+```Javascript
+// Read the hour that should be forced ON.
+var item = items.getItem("HeatPumpCompressorForceOff");
+var datetime = time.toZDT(item.state);
+console.log(datetime);
+
+// Get minutes and compute how many minutes needs to be added to reach next 15 min.
+var minutes = datetime.minute();
+var remainder = minutes % 15;
+var minutesToAdd = remainder === 0 ? 0 : (15 - remainder);
+var rounded = datetime.plusMinutes(minutesToAdd).withSecond(0).withNano(0);
+
+// Prepare the measurement point.
+var ts = new items.TimeSeries('REPLACE');
+var resolution = time.Duration.parse('PT15M');
+for (i=0; i < 4; i++) {
+  var zdt = rounded.plus(resolution.multipliedBy(i));
+  var value = "0";
+  ts.add(zdt, value);
+}
+
+// Write the control point to the database.
+var controlItem = items.getItem("HeatPumpCompressorControl");
+controlItem.persistence.persist(ts);
 ```
