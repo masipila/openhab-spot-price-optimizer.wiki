@@ -230,7 +230,6 @@ The following script works with version 4.x of openHAB Spot Price Optimizer. See
 // Read the hour that should be forced OFF.
 var item = items.getItem("HeatPumpCompressorForceOff");
 var datetime = time.toZDT(item.state);
-console.log(datetime);
 
 // Get minutes and compute how many minutes needs to be added to reach next 15 min.
 var minutes = datetime.minute();
