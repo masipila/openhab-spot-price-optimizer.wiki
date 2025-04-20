@@ -172,7 +172,7 @@ var remainder = minutes % 15;
 var minutesToAdd = remainder === 0 ? 0 : (15 - remainder);
 var rounded = datetime.plusMinutes(minutesToAdd).withSecond(0).withNano(0);
 
-// Prepare the measurement point.
+// Prepare the control point timeseries.
 var ts = new items.TimeSeries('REPLACE');
 var resolution = time.Duration.parse('PT15M');
 for (i=0; i < 4; i++) {
@@ -181,7 +181,7 @@ for (i=0; i < 4; i++) {
   ts.add(zdt, value);
 }
 
-// Write the control point to the database.
+// Write the control points to the database.
 var controlItem = items.getItem("HeatPumpCompressorControl");
 controlItem.persistence.persist(ts);
 ```
@@ -203,7 +203,7 @@ var { Influx } = require('openhab-spot-price-optimizer/influx.js');
 // Create service.
 var influx = new Influx();
 
-// Read the hour that should be forced ON from the Item.
+// Read the hour that should be forced OFF from the Item.
 var item = items.getItem("HeatPumpCompressorForceOff");
 var datetime = item.state;
 
@@ -219,7 +219,7 @@ for (var i=0; i < 4; i++) {
   points.push(point);
 }
 
-// Write the control point to the database.
+// Write the control points to the database.
 var item = 'HeatPumpCompressorControl';
 influx.writePoints(item, points);
 ```
@@ -227,7 +227,7 @@ influx.writePoints(item, points);
 The following script works with version 4.x of openHAB Spot Price Optimizer. See a separate script above for version 3.x
 
 ```Javascript
-// Read the hour that should be forced ON.
+// Read the hour that should be forced OFF.
 var item = items.getItem("HeatPumpCompressorForceOff");
 var datetime = time.toZDT(item.state);
 console.log(datetime);
@@ -238,7 +238,7 @@ var remainder = minutes % 15;
 var minutesToAdd = remainder === 0 ? 0 : (15 - remainder);
 var rounded = datetime.plusMinutes(minutesToAdd).withSecond(0).withNano(0);
 
-// Prepare the measurement point.
+// Prepare the control point timeseries.
 var ts = new items.TimeSeries('REPLACE');
 var resolution = time.Duration.parse('PT15M');
 for (i=0; i < 4; i++) {
@@ -247,7 +247,7 @@ for (i=0; i < 4; i++) {
   ts.add(zdt, value);
 }
 
-// Write the control point to the database.
+// Write the control points to the database.
 var controlItem = items.getItem("HeatPumpCompressorControl");
 controlItem.persistence.persist(ts);
 ```
