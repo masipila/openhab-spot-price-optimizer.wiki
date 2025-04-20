@@ -28,21 +28,20 @@ I have a NAS server with two hard drives so that the server will continue to ope
 
 # Software considerations
 
-Control points is a fundamental concept of the `openhab-spot-price-optimizer` solution. There is an hourly Rule that checks the control value for the new hour and changes the state of the device. If the control point does not exist or cannot be read for whaterver reason the solution falls back to value `1` which means that the device will be turned ON. This way the worst thing that can happen with heating is that the house heats a bit too much but it does not freeze.
+Control points is a fundamental concept of the `openhab-spot-price-optimizer` solution. The controller Rules run every 15 minutes, check the control point values for the next 15 minute period and change the state of the devices if needed. If the control point does not exist or cannot be read for whatever reason, the solution falls back to value "1" which means that the device will be turned ON. This way the worst thing that can happen with heating is that the house heats a bit too much but it does not freeze.
 
-It amount of heating hours is calculated from tomorrow's weather forecast. If the forecast does not exist for whatever reason, the number of required heating hours remains unchanged (instead of dropping to zero).
+All optimizations assume that the spot prices for tomorrow are available and in addition to this, the heating period optimizer assumes that the weather forecast is available. If they are not, control points can't obviously be calculated. 
 
-## Cloning the control points for tomorrow if spot prices are not available
-The control point optimizers assume that the spot prices for tomorrow are available. If they are not, control points can't obviously be optimized. 
+The spot price data is read from external data source which can have planned or unplanned outages or your own internet connection might be unavailable when you try to fetch the prices. The Entso-E Binding has a retry mechanism but it is still possible that the outage is not resolved by midnight. For these kind of situations, there is a failsafe mechanism which can be used to clone today's control points for tomorrow. With this approach the devices will be turned ON and OFF at the same time as the day before.
 
-The spot price data is read from Entso-E Transparency platform which can have planned or unplanned outages or your own internet connection might be unavailable when you try to fetch the prices. For this purpose, there is a failsafe mechanism which can copy the control points from the previous day if the spot prices for the next day are not available for whatever reason. With this approach the devices will be turned ON and OFF at the same time as the day before.
+# Create a new Rule `CloneControlPoints` and schedule it to run for example at 23:00
 
-### Create a new Rule `CloneControlPoints` and schedule it to run for example at 23:00
+## Script for version 3.x
 The following inline script action:
 - First checks if there is a SpotPrice available for tomorrow at 12:00
 - If not, it reads the control points for today for `BoilerControl` and `HeatPumpCompressorControl`
 - And clones them for tomorrow and saves them to the database
-- This the devices will behave tomorrow like they did today and if the price profile is somewhat similar than today, the run times should be quite OK. 
+- This way the devices will behave tomorrow like they did today and if the price profile is somewhat similar than today, the run times should be quite OK. 
 
 ```Javascript
 // Load modules. Database connection parameters must be defined in config.js.
@@ -73,5 +72,30 @@ if (prices.length < 1) {
   pointsToday = influx.getPoints('HeatPumpCompressorControl', start, stop);
   pointsTomorrow = cloner.getClonedControlPoints(pointsToday);
   influx.writePoints('HeatPumpCompressorControl', pointsTomorrow);
+}
+```
+
+## Script for version 4.x
+The script for version 4.x is conceptually slightly different.
+- It checks if the first hour of tomorrow has control points
+- If not, it clones today's control points for tomorrow
+- This way the devices will behave tomorrow like they did today and if the price profile is somewhat similar than today, the run times should be quite OK.
+
+```Javascript
+// Load modules and create services.
+var { ControlPointCloner } = require('openhab-spot-price-optimizer/control-point-cloner.js')
+var cloner = new ControlPointCloner();
+
+// Define times here.
+var todayStart    = time.toZDT('00:00').plusDays(0);
+var tomorrowStart = todayStart.plusDays(1);
+
+// Define your control point item here.
+var controlItem = items.getItem('BoilerControl');
+
+// If control points are missing for tomorrow, clone and save them. 
+if (cloner.missingTomorrow(controlItem, tomorrowStart)) {
+  var timeseries = cloner.getClonedControlPoints(controlItem, todayStart);
+  controlItem.persistence.persist(timeseries);
 }
 ```
